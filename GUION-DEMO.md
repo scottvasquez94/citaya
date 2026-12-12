@@ -81,7 +81,7 @@ Unos 10 minutos, en el editor y la terminal. Lo que el agente hace aquí solo le
 1. `npx supabase start` → Supabase local encendido.
 2. `poetry -C agentes run clave-agente` → pide la contraseña de `agente_lectura` dos veces y dice "Listo". **No se escribe en ningún archivo del repositorio.**
 3. Copia `agentes/.env.example` a `agentes/.env` y completa `CITAYA_AGENTE_DB_URL` con la URL que muestra el paso 2.
-4. `poetry -C agentes run indexar` → "Índice listo en agentes/chroma/: 520 fragmentos (…)".
+4. `poetry -C agentes run indexar` → "Índice listo en agentes/chroma/: 522 fragmentos (…)".
 5. En Claude Code, `/mcp` → aprueba y conecta `citaya-archivos`, `citaya-db` y `citaya-contexto`.
 
 ## Recorrido
@@ -107,15 +107,16 @@ Unos 10 minutos, en el editor y la terminal. Lo que el agente hace aquí solo le
 - *Di:* "Medimos el acierto. Con el modelo de Chroma, en inglés, era 3 de 10; con una búsqueda híbrida (significado + palabras en común), 7. Con un modelo multilingüe llegamos a 9 de 10 (Q-041)."
 
 ### 5. El agente cambia la app (3 min)
+- **Ya hecho en el ensayo (2026-12-12).** Para mostrarlo en vivo otra vez, antes de presentar se deshace con `git revert` del commit de T-086; si no, se muestra el commit y sus pruebas.
 - Pide: "Cuando un paciente ya tiene 2 citas ese día, el mensaje debe decirle que llame al consultorio, como el de cancelación tardía. Usa el RAG para encontrar la regla, el código y las pruebas, y hazlo con TDD." (T-086, Q-035)
 - El agente usa `buscar_contexto` → RN-011, `LIMITE_DIARIO` en `09-ui-spec.md`, `src/app/mensajes.ts` y `src/app/(publico)/reservar/reservar.test.tsx`.
 - Primero cambia la prueba de `LIMITE_DIARIO` para exigir "Si necesita otra cita ese día, llame al consultorio al …" → `npm test` falla.
-- Después cambia el mensaje → `npm test` pasa (482 pruebas).
+- Después cambia el mensaje → `npm test` pasa (485 pruebas).
 - *Di:* "La regla RN-011 no cambió, solo su mensaje. El agente encontró todo con el RAG y empezó por la prueba."
 
 ### 6. Pruebas (1 min)
-- `poetry -C agentes run python -m unittest discover -s pruebas` → "OK (expected failures=1)": la falla esperada es la meta del RAG.
-- `npm test` → 482 pruebas de la app, todas pasan.
+- `poetry -C agentes run python -m unittest discover -s pruebas` → 192 pruebas, "OK".
+- `npm test` → 485 pruebas de la app, todas pasan.
 - Abre `docs/bitacora.md`: lo que se hizo en cada sesión, con estos resultados.
 
 ## Si algo falla

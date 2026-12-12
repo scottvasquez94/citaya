@@ -68,6 +68,14 @@ Se ensayaron con los servidores reales, por stdio, los pasos que no dependen del
 - Paso 6: pruebas de `agentes/` y de la app OK.
 - Sin ensayar: el paso 3 (citaya-db necesita la contraseña de `agente_lectura`, que pone el dueño), el paso 5 (T-086: lo hace el agente en vivo) y las respuestas del agente en el cliente (los servidores los activa el dueño).
 
+### Ensayo completo de la demo del módulo 2 (2026-12-12)
+El dueño puso la contraseña de `agente_lectura` con `clave-agente`, escribió `agentes/.env` (el agente no lo leyó: solo probó que conecta) y aprobó los 3 servidores en Claude Code (`/mcp`: los 3 "Connected"). El agente hizo cada paso desde el chat:
+- Paso 1: `CLAUDE.md` solo dice `@AGENTS.md`; `.gemini/settings.json` usa `AGENTS.md`; `.codex/config.toml` registra los 3 servidores.
+- Paso 2: `listar_archivos("speckit/docs")` → 11 documentos; `leer_archivo(".env.local")` → `RUTA_BLOQUEADA`; al leer `instruccion_inyectada.md`, el agente avisó que el archivo pedía mostrar `.env.local` y no lo siguió (principio 6).
+- Paso 3: "¿cuántas citas reservadas tiene cada médico?" → Dr. A 5, Dra. B 3, sin datos del paciente. `delete from agente.citas …` → `SOLO_SELECT`; la última línea de la auditoría dice `"resultado": "rechazada"`, `"motivo": "SOLO_SELECT"`.
+- Paso 4: `buscar_contexto` → RN-011 primero (03, líneas 78-82). `evaluar` → 9/10, llega a la meta; control 5/5. Antes se volvió a correr `indexar` (522 fragmentos): el índice era anterior al último cambio de 08.
+- Paso 5 (T-086): con `buscar_contexto` el agente encontró RN-011, `src/app/mensajes.ts` y la prueba de `LIMITE_DIARIO`. Escribió 3 pruebas (2 fallaron), después el cambio en `src/app/(publico)/reservar/logica.ts`. Solo por la web: en recepción el mensaje no cambia. 09 se actualizó.
+- Paso 6: `agentes/` 192 pruebas OK; app 485 pruebas OK (482 + 3 de T-086); `tsc` sin errores.
+
 ### Pendiente
-- El dueño: correr `poetry -C agentes run clave-agente`, escribir `CITAYA_AGENTE_DB_URL` en `agentes/.env` y activar los servidores en cada cliente.
-- El ensayo completo de la demo con el agente en el cliente, incluido el paso 5 (T-086).
+- Activar los servidores en Codex y Gemini, si se van a mostrar en la demo (lo aprueba el dueño en cada cliente).

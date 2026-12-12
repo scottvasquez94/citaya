@@ -8,6 +8,7 @@ import type { EstadoReserva, ValoresReserva } from "./estado";
 export { ESTADO_INICIAL, type EstadoReserva } from "./estado";
 import type { Enviador } from "../../../correos/enviador";
 import { MENSAJES } from "../../mensajes";
+import { telefonoConsultorio } from "../../../compartido/ajustes";
 
 export type ResultadoEnvio =
   | { tipo: "formulario"; estado: EstadoReserva }
@@ -86,6 +87,13 @@ export async function procesarReserva(
   if (canal === "web" && (VUELVEN_A_P02 as readonly string[]).includes(r.error)) {
     return { tipo: "volver", url: `/espacios?${new URLSearchParams({ medico, fecha, error: r.error })}` };
   }
-  // LIMITE_DIARIO; en recepción, también los errores del espacio.
+  // T-086 (Q-035): por la web, LIMITE_DIARIO dice a quién llamar, como
+  // PLAZO_CANCELACION. En recepción no: la recepcionista está en el consultorio.
+  if (canal === "web" && r.error === "LIMITE_DIARIO") {
+    const telefono = telefonoConsultorio();
+    const llamar = `Si necesita otra cita ese día, llame al consultorio${telefono ? ` al ${telefono}` : ""}.`;
+    return { tipo: "formulario", estado: { valores, errores: [], general: `${MENSAJES.LIMITE_DIARIO} ${llamar}` } };
+  }
+  // En recepción, LIMITE_DIARIO y los errores del espacio.
   return { tipo: "formulario", estado: { valores, errores: [], general: MENSAJES[r.error] } };
 }

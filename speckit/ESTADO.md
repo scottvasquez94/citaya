@@ -2,8 +2,8 @@
 
 Proyecto: CitaYa — reservas de citas web para un consultorio pequeño (2 médicos). Proyecto final de diplomado; stack simple.
 Modo: A (nuevo)
-Fase actual: TODO LISTO (v2: módulo 2, MCP + RAG; APROBADA por el usuario el 2026-12-12; fase 8 del backlog en curso)
-Siguiente documento: ninguno. v2 APROBADA por el usuario (2026-12-12). Construcción de la v2 (2026-12-12): T-059 a T-085 hechas (RAG en 9 de 10 con el modelo multilingüe, Q-041); T-086 definida por Q-035, se hace en vivo en la demo; T-087 hecha en parte (falta el ensayo completo). Pruebas: 192 de `agentes/` OK y 482 de la app OK. Falta del dueño: `clave-agente`, `agentes/.env` y activar los MCP. Q-035 a Q-041 respondidas; la v2 no tiene preguntas abiertas.
+Fase actual: TODO LISTO (v2: módulo 2, MCP + RAG; APROBADA por el usuario el 2026-12-12; construida y ensayada)
+Siguiente documento: ninguno. v2 APROBADA por el usuario (2026-12-12). Construcción de la v2 (2026-12-12): T-059 a T-085 hechas (RAG en 9 de 10 con el modelo multilingüe, Q-041); T-086 y T-087 hechas en el ensayo completo de la demo (bitácora): las 29 tareas de la v2 están hechas. Pruebas: 192 de `agentes/` OK y 485 de la app OK. El dueño ya puso `clave-agente` y `agentes/.env`, y activó los 3 MCP en Claude Code; falta activarlos en Codex y Gemini si se muestran. Q-035 a Q-041 respondidas; la v2 no tiene preguntas abiertas.
 v1:  Todos APROBADOS (2026-12-11). App publicada en Vercel (T-054). Queda H-01 = Q-002 (alta): RN-012 y RN-019 en BORRADOR; T-055 hecha solo en versión demo (aviso de demostración). Q-001 respondida; abiertas Q-002, Q-003 y Q-004 (entrega aproximada: fines de febrero o marzo de 2027, sin confirmar).
 
 | # | Documento | Estado | Fecha | Preguntas abiertas |

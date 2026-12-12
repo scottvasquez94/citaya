@@ -2,7 +2,7 @@
 // espacio ya fue tomado (US-003).
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { inicioDeEspacio } from "../../../compartido/hora-lima";
 import { EnviadorFalso } from "../../../correos/enviador-falso";
 import { ESTADO_INICIAL, procesarReserva, type EstadoReserva } from "./logica";
@@ -120,6 +120,40 @@ describe("P-03 (T-040)", () => {
     const html = pintar(r.estado);
     expect(html).toContain("Este documento ya tiene 2 citas ese día. No se puede reservar una tercera.");
     expect(html).toMatch(/<input[^>]*name="nombre"[^>]*value="Ana Pérez"/);
+  });
+
+  // T-086 (Q-035): como PLAZO_CANCELACION, el mensaje dice a quién llamar.
+  // Solo por la web: en recepción (P-10) no tiene sentido.
+  describe("T-086 · LIMITE_DIARIO con el teléfono del consultorio", () => {
+    const anterior = process.env.TELEFONO_CONSULTORIO;
+    afterEach(() => {
+      if (anterior === undefined) delete process.env.TELEFONO_CONSULTORIO;
+      else process.env.TELEFONO_CONSULTORIO = anterior;
+    });
+    const general = async (canal: "web" | "recepcion") => {
+      const r = await procesarReserva(baseQueResponde("LIMITE_DIARIO"), new EnviadorFalso(), formulario(completo), ahora, canal);
+      if (r.tipo !== "formulario") throw new Error("se esperaba el formulario");
+      return r.estado.general;
+    };
+
+    it("por la web agrega \"Si necesita otra cita ese día, llame al consultorio al <TELEFONO_CONSULTORIO>.\"", async () => {
+      process.env.TELEFONO_CONSULTORIO = "900000000";
+      expect(await general("web")).toBe(
+        "Este documento ya tiene 2 citas ese día. No se puede reservar una tercera. Si necesita otra cita ese día, llame al consultorio al 900000000.",
+      );
+    });
+
+    it("sin el ajuste del teléfono dice \"llame al consultorio.\" sin número", async () => {
+      delete process.env.TELEFONO_CONSULTORIO;
+      expect(await general("web")).toBe(
+        "Este documento ya tiene 2 citas ese día. No se puede reservar una tercera. Si necesita otra cita ese día, llame al consultorio.",
+      );
+    });
+
+    it("en recepción el mensaje no cambia", async () => {
+      process.env.TELEFONO_CONSULTORIO = "900000000";
+      expect(await general("recepcion")).toBe("Este documento ya tiene 2 citas ese día. No se puede reservar una tercera.");
+    });
   });
 });
 

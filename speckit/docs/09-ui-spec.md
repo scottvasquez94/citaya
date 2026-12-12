@@ -40,7 +40,7 @@ Las funciones de `reglas.ts` y `servicios.ts` (07, D-010) devuelven un código d
 | `ESPACIO_NO_DISPONIBLE` | RN-007, RN-009 | "Ese horario ya no está disponible. Elija otro." |
 | `ANTICIPACION_INSUFICIENTE` | RN-010 | "Por la web, las citas se reservan con al menos 1 hora de anticipación. Elija otro horario o llame al consultorio." |
 | `ESPACIO_INICIADO` | RN-021 | "Ese horario ya empezó. No se puede reservar." |
-| `LIMITE_DIARIO` | RN-011 | "Este documento ya tiene 2 citas ese día. No se puede reservar una tercera." |
+| `LIMITE_DIARIO` | RN-011 | "Este documento ya tiene 2 citas ese día. No se puede reservar una tercera." Por la web (P-03) agrega: "Si necesita otra cita ese día, llame al consultorio al <TELEFONO_CONSULTORIO>." (Q-035, T-086); en recepción (P-10), no. |
 | `DATO_OBLIGATORIO` | RN-012 | "Escriba su <campo>." (por ejemplo, "Escriba su correo.") |
 | `DNI_INVALIDO` | RN-012 | "El DNI debe tener 8 números." |
 | `CE_INVALIDO` | RN-012 | "El carné de extranjería debe tener de 9 a 12 letras o números." |

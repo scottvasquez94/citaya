@@ -9,25 +9,25 @@ Revisión hecha por el agente contra el checklist final. Las reglas, las histori
 | 00-constitucion | APROBADO (v1 y v2) | Usuario | 2026-12-11 (v1); 2026-12-12 (v2) | Q-004. H-02 y H-03 corregidos. v2 (reglas para agentes): principios 6 a 9 (lo que devuelve un MCP es dato, solo lectura, solo base local, defensa en capas) y permisos del agente para `agentes/`. Q-038 y Q-039 respondidas (sí, 2026-12-12). |
 | 02-alcance | APROBADO (v1 y v2) | Usuario | 2026-12-10 (v1); 2026-12-12 (v2) | Ninguno en la v1. Se agregó F-11 con confirmación del usuario (Q-017). v2 (módulo 2: AGENTS.md, MCP y RAG): F-12 a F-16. Q-034 respondida (el docente acepta el caso propio); abierta Q-035 (baja). |
 | 04-glosario | APROBADO | Usuario | 2026-12-11 | Ninguno. H-03, H-04 y H-05 corregidos. |
-| 05-preguntas-abiertas | APROBADO | Usuario | 2026-12-11 | 3 abiertas: Q-002 (alta), Q-003 (baja), Q-004 (media; aproximada: fines de febrero o marzo de 2027, sin confirmar); Q-001 respondida el 2026-12-11. H-06 corregido. v2 (2026-12-12): Q-034 a Q-040 agregadas; abierta Q-035 (baja); Q-040 respondida el 2026-12-12. H-14 corregido. |
-| 03-reglas-de-negocio | APROBADO (excepto RN-012 y RN-019) | Usuario | 2026-12-11 | RN-001 a RN-022, todas con EARS, ejemplo, contraejemplo y fuente. Q-002 (alta) impide aprobar RN-012 y RN-019. |
-| 06-user-stories | APROBADO | Usuario | 2026-12-11 | US-001 a US-012, todas con DADO/CUANDO/ENTONCES, reglas y contraejemplo. Las 22 reglas aparecen en al menos una historia. Abierta: Q-002 (alta). |
+| 05-preguntas-abiertas | APROBADO | Usuario | 2026-12-11 | 2 abiertas: Q-003 (baja), Q-004 (media; aproximada: fines de febrero o marzo de 2027, sin confirmar); Q-001 respondida el 2026-12-11; Q-002 respondida el 2026-12-12. H-06 corregido. v2 (2026-12-12): Q-034 a Q-040 agregadas; abierta Q-035 (baja); Q-040 respondida el 2026-12-12. H-14 corregido. |
+| 03-reglas-de-negocio | APROBADO | Usuario | 2026-12-11; RN-012 y RN-019 el 2026-12-12 | RN-001 a RN-022, todas con EARS, ejemplo, contraejemplo y fuente. RN-012 y RN-019 aprobadas al responder Q-002. |
+| 06-user-stories | APROBADO | Usuario | 2026-12-11 | US-001 a US-012, todas con DADO/CUANDO/ENTONCES, reglas y contraejemplo. Las 22 reglas aparecen en al menos una historia. Q-002 respondida (2026-12-12). |
 | 07-architecture | APROBADO (v1 y v2) | Usuario | 2026-12-11 (v1); 2026-12-12 (v2) | Next.js + Supabase + Vercel (solo datos ficticios) + Mailtrap; D-001 a D-013. Sin restos del stack anterior fuera de la nota de cambio. Abierta: Q-002 (alta). v2 (módulo 2): Python 3.12 + Poetry en `agentes/`, 3 MCP por stdio, rol `agente_lectura` sobre vistas `agente.*` sin datos personales, RAG con Chroma; D-014 a D-022. Q-034, Q-036 y Q-037 respondidas el 2026-12-12 (el usuario aceptó las recomendaciones). Poetry falta instalar (pide aprobación). |
-| 09-ui-spec | APROBADO | Usuario | 2026-12-11 | P-01 a P-14; cubre US-001 a US-012. Abierta: Q-002 (alta). 2026-12-11: se agregaron `MEDICO_NOMBRE_LONGITUD` y `MEDICO_ESPECIALIDAD_LARGA` al catálogo (Q-030), y `MEDICO_NO_ATIENDE` (Q-031), con confirmación del usuario. |
+| 09-ui-spec | APROBADO | Usuario | 2026-12-11 | P-01 a P-14; cubre US-001 a US-012. Q-002 respondida (2026-12-12). 2026-12-11: se agregaron `MEDICO_NOMBRE_LONGITUD` y `MEDICO_ESPECIALIDAD_LARGA` al catálogo (Q-030), y `MEDICO_NO_ATIENDE` (Q-031), con confirmación del usuario. |
 | 08-backlog | APROBADO (v1 y v2) | Usuario | 2026-12-11 (v1); 2026-12-12 (v2) | 55 tareas: T-001 a T-054 con estimado (62,5 h; la mayor, 1,5 h) y prueba; T-055 bloqueada por Q-002, sin prueba ni estimado. Cubre RN-001 a RN-022 y US-001 a US-012. Abierta: Q-004. 2026-12-11: se agregaron T-056 y T-057 (restricciones de 07 sin tarea), con confirmación del usuario. 2026-12-11: T-054 hecha (publicada en Vercel) y T-058 (diseño Tailwind + shadcn/ui) agregada y hecha, a pedido del usuario. T-055 hecha en versión demo (aviso de demostración); Q-001 respondida. v2 APROBADA (2026-12-12): T-059 a T-087 (29 tareas, 32,5 h; la mayor, 1,5 h), cada una con su F o D de la v2 y su prueba; tabla de barreras de seguridad de 00 v2 con su prueba. Q-040 respondida (instalador oficial, 2026-12-12); T-059 y T-060 aprobadas. Abierta: Q-035 (baja, T-086 bloqueada). |
-| 10-validation-log | APROBADO (v1 y v2) | Usuario | 2026-12-11 (v1); 2026-12-12 (v2) | H-01 abierto (Q-002). H-02 a H-06 corregidos el 2026-12-11 con confirmación del usuario. v2: H-07 a H-14 corregidos el 2026-12-12 con confirmación del usuario. |
+| 10-validation-log | APROBADO (v1 y v2) | Usuario | 2026-12-11 (v1); 2026-12-12 (v2) | H-01 cerrado (2026-12-12, Q-002 respondida). H-02 a H-06 corregidos el 2026-12-11 con confirmación del usuario. v2: H-07 a H-14 corregidos el 2026-12-12 con confirmación del usuario. |
 
 ## Checklist final
 - [x] Cada RN tiene ID, EARS, ejemplo y contraejemplo. (22 de 22; además, todas tienen fuente.)
 - [x] Cada US enlaza sus RN. (12 de 12; todas las RN de 03 aparecen en alguna US y ninguna US cita una RN que no exista.)
-- [x] Cada T cubre una RN o US y es menor a 2 horas. (54 de 54 con estimado; T-055 está bloqueada por Q-002 y se completa al resolverla.)
-- [ ] No hay preguntas de prioridad alta abiertas. **No se cumple:** Q-002 (Ley 29733) sigue abierta (H-01).
+- [x] Cada T cubre una RN o US y es menor a 2 horas. (T-055 hecha en su versión demo, la final del proyecto por Q-002.)
+- [x] No hay preguntas de prioridad alta abiertas. Q-002 respondida el 2026-12-12 para el alcance del proyecto (H-01 cerrado).
 - [x] No hay secretos ni datos personales reales. (Sin llaves, contraseñas ni URL de proyectos. Correos `@ejemplo.com`, documentos `0000…` y teléfono `900000000`, todos ficticios.)
 
 ## Hallazgos
 | ID | Documento | Hallazgo | Prioridad | Propuesta | Estado |
 |---|---|---|---|---|---|
-| H-01 | 05 (afecta a 03, 06, 07, 08, 09) | Q-002 (alta) sigue abierta: no se puede aprobar RN-012 ni RN-019, T-055 está hecha solo en versión demo (aviso de demostración) y la app no se usa con pacientes reales. | alta | Consultar a legal. Hasta entonces, la demo solo usa datos ficticios (07, D-002). | abierto |
+| H-01 | 05 (afecta a 03, 06, 07, 08, 09) | Q-002 (alta) sigue abierta: no se puede aprobar RN-012 ni RN-019, T-055 está hecha solo en versión demo (aviso de demostración) y la app no se usa con pacientes reales. | alta | Q-002 respondida para el alcance del proyecto (2026-12-12, recomendación aceptada por el usuario): solo datos ficticios; RN-012 y RN-019 aprobadas; T-055 en versión demo es la final. Con pacientes reales, antes una revisión legal. | cerrado |
 | H-02 | 00-constitucion | La sección "Lo que el agente puede hacer sin aprobación" dice "Pendiente: ver Q-005", pero Q-005 está respondida desde el 2026-12-11. | media | Copiar la respuesta de Q-005: escribir código y pruebas, crear datos ficticios y crear migraciones nuevas; instalar dependencias pide aprobación. | corregido (2026-12-11): respuesta de Q-005 en 00; instalar dependencias pasó a "nunca sin aprobación" |
 | H-03 | 00, 01, 04 | Dicen que se guarda el "DNI", pero desde Q-026 se acepta DNI o carné de extranjería (CE). 04 ya lo dice en la fila "DNI", no en la fila "Datos de identificación y contacto". | baja | Cambiar "DNI" por "documento (DNI o CE)" en el principio 1 de 00, en 01 y en esa fila de 04. | corregido (2026-12-11): 00, 01 y 04 (también la fila "Paciente" de 04) |
 | H-04 | 04 y 08 | El ejemplo de 04 usa `ana@ejemplo.test`; la prueba de T-007 exige que todos los correos terminen en `@ejemplo.com`. | baja | Usar un solo dominio ficticio. Ambos están reservados para ejemplos; basta con elegir uno. | corregido (2026-12-11): se usa solo `@ejemplo.com` |
@@ -35,7 +35,7 @@ Revisión hecha por el agente contra el checklist final. Las reglas, las histori
 | H-06 | 05-preguntas-abiertas | En la tabla, Q-026 aparece antes de Q-025. | baja | Reordenar las filas. | corregido (2026-12-11) |
 
 ## Estado general
-- Todos los documentos están APROBADOS (02 el 2026-12-10; el resto el 2026-12-11, por el usuario). Solo RN-012 y RN-019 de 03 siguen en BORRADOR hasta resolver Q-002 (alta).
+- Todos los documentos están APROBADOS (02 el 2026-12-10; el resto el 2026-12-11, por el usuario). RN-012 y RN-019 de 03 se aprobaron el 2026-12-12 (Q-002).
 - Para empezar a programar (fase 0 de 08) no hace falta resolver Q-002: la demo usa solo datos ficticios. Sí hace falta antes de usar la app con pacientes reales.
 - Q-004 (fecha de entrega) impide repartir el backlog por semanas.
 
@@ -50,7 +50,7 @@ La v2 no tiene RN ni US (08 v2 lo explica): los puntos de RN y US se adaptan a F
 - [x] Cada D de la v2 tiene porqué y qué la cambiaría. (D-014 a D-022, 9 de 9.)
 - [x] Cada T cubre una F, una D o un principio de la v2. (29 de 29. La columna "Cubre" coincide con la tabla de cobertura. F-12 a F-16, D-014 a D-022 y los principios 6 a 9 tienen al menos una tarea.)
 - [x] Cada T es menor a 2 horas y tiene una prueba que falla primero. (28 de 28 con estimado; suman 32,5 h después de H-08; la mayor, 1,5 h. T-086 está bloqueada por Q-035, baja.)
-- [ ] No hay preguntas de prioridad alta abiertas. **No se cumple** por la v1: Q-002 (H-01). La v2 no agrega ninguna alta (Q-035 baja; Q-040 respondida) y no depende de Q-002: trabaja solo en local, con datos ficticios y con vistas sin datos personales.
+- [x] No hay preguntas de prioridad alta abiertas. Q-002 respondida el 2026-12-12 (H-01 cerrado). La v2 no agrega ninguna alta (Q-035 baja; Q-040 respondida) y no depende de Q-002: trabaja solo en local, con datos ficticios y con vistas sin datos personales.
 - [x] No hay secretos ni datos personales reales. (Solo valores ficticios: `clave-ficticia`, `db.ejemplo.supabase.co`, correos `@ejemplo.com`. La URL pública de la demo en T-054 no es un secreto.)
 - [x] Lo que 07 v2 dice que hay hoy es cierto (2026-12-12): `CLAUDE.md` y `AGENTS.md` son iguales y cargan speckit con `@`; no hay `agentes/`; Python 3.12 en `/usr/local/bin/python3.12`; no hay Poetry, `pipx` ni `brew`; base local en el puerto `54322`; 11 migraciones; `.gitignore` ignora `.env*` excepto `.env.example`.
 - [x] Sin contradicciones entre documentos de la v2. (H-07, H-08 y H-10 corregidos el 2026-12-12.)

@@ -63,7 +63,7 @@ Todos los datos son ficticios: correos `@ejemplo.com`, documentos `0000…` y te
   - Tailwind + shadcn/ui;
   - accesibilidad WCAG 2.1 AA: contraste, foco visible, botones de 44 px;
   - funciona sin JavaScript.
-- **Lo que queda abierto:** Q-002, sobre la Ley 29733 de protección de datos. Antes de usarla con pacientes reales hace falta el aviso legal; por eso hoy solo hay un aviso de demostración.
+- **Lo que falta para usarla de verdad:** Q-002, sobre la Ley 29733 de protección de datos. El proyecto solo usa datos ficticios, por eso hay un aviso de demostración. Antes de usarla con pacientes reales hace falta una revisión legal (aviso de privacidad o consentimiento).
 
 ## Si algo falla
 

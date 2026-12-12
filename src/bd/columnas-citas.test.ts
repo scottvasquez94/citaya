@@ -1,6 +1,6 @@
 // T-006 · La tabla `citas` tiene solo las columnas de 07, sin datos de salud
-// (RN-019, principio 1). RN-019 sigue en BORRADOR: esta lista puede cambiar
-// cuando se resuelva Q-002 (por ejemplo, con un campo de consentimiento).
+// (RN-019, principio 1). Con pacientes reales, la revisión legal de Q-002
+// podría agregar una columna (por ejemplo, de consentimiento).
 import { describe, expect, it } from "vitest";
 import { columnasDeTabla } from "./cliente-pruebas";
 

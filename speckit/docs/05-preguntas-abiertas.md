@@ -4,7 +4,7 @@ Estado: APROBADO (2026-12-11, por el usuario)
 | ID | Pregunta | Para quién | Prioridad | Estado | Respuesta |
 |---|---|---|---|---|---|
 | Q-001 | ¿Cuál es el resultado de éxito medible de la v1? Ej.: "X % de las citas se reservan por la web en el primer mes" o "0 citas cruzadas en 30 días". | Dueño del proyecto | media | respondida | Para la v1 (demo del diplomado), con datos verificables: 0 citas cruzadas y 0 datos personales de pacientes en el navegador o en los registros; se comprueba con las pruebas de T-012, T-022, T-053 y T-054 (2026-12-11, recomendación aceptada por el usuario). |
-| Q-002 | ¿Qué exige la Ley 29733 (Protección de Datos Personales) para guardar datos de identificación y contacto de pacientes (nombre, DNI, teléfono y correo)? Ej.: consentimiento, aviso de privacidad, registro del banco de datos. | Legal | alta | abierta | Sigue abierta para usar la app con pacientes reales. Mientras sea una demo, P-03 y P-10 muestran "Esta es una demostración. No ingrese datos reales." (T-055, versión demo; 2026-12-11, recomendación aceptada por el usuario). |
+| Q-002 | ¿Qué exige la Ley 29733 (Protección de Datos Personales) para guardar datos de identificación y contacto de pacientes (nombre, DNI, teléfono y correo)? Ej.: consentimiento, aviso de privacidad, registro del banco de datos. | Legal | alta | respondida (para el alcance del proyecto) | Recomendación del agente, aceptada por el usuario (2026-12-12): el proyecto final solo usa datos ficticios (principio 5, D-002), así que no guarda datos personales reales. El aviso de demostración de P-03 y P-10 ("Esta es una demostración. No ingrese datos reales.", T-055) es la versión final del proyecto. **Condición:** usar la app con pacientes reales queda fuera del alcance y exige antes una revisión con legal de la Ley 29733 (aviso de privacidad, consentimiento, registro del banco de datos). |
 | Q-003 | ¿Cuántas citas atiende el consultorio por día (aproximadamente)? | Dueño del proyecto / consultorio | baja | abierta | |
 | Q-004 | ¿Cuál es la fecha límite de entrega del proyecto final del diplomado? | Dueño del proyecto | media | abierta (respuesta aproximada) | Aproximada: fines de febrero o marzo de 2027, sin confirmar (2026-12-12). Falta la fecha exacta. |
 | Q-005 | ¿Qué puede hacer el agente sin pedir aprobación? Ej.: escribir código y pruebas, crear datos ficticios, instalar dependencias, crear migraciones nuevas. | Dueño del proyecto | media | respondida | Sin pedir aprobación: escribir código y pruebas, crear datos ficticios y crear migraciones nuevas. Instalar dependencias o cambiar el archivo de dependencias sí pide aprobación (2026-12-11). |
@@ -50,7 +50,6 @@ Regla: ninguna regla RN-NNN puede marcarse APROBADA si depende de una pregunta a
 ## Resumen de preguntas abiertas
 | ID | Prioridad | Bloquea o afecta a | Cuándo se resuelve |
 |---|---|---|---|
-| Q-002 | alta | 03 (RN-012, RN-019), 06 (US-002, US-007), 07 (datos sensibles, D-002), 09 (P-03 y P-10), 08 (T-055 bloqueada) | Antes de aprobar 03 y antes de usar la app con pacientes reales. Depende de una consulta a legal. |
 | Q-004 | media | 00-constitucion, 08-backlog (planificación por semanas) | Antes de empezar las tareas de 08. |
 | Q-003 | baja | 01-project-brief | Cuando el dueño del proyecto lo defina. Ya no afecta a 07: las reglas limitan la carga a 40 citas diarias como máximo. |
 
@@ -88,7 +87,7 @@ Regla: ninguna regla RN-NNN puede marcarse APROBADA si depende de una pregunta a
 ## Hallazgos al escribir 08-backlog (2026-12-11)
 - Respondidas: Q-005 (permisos del agente), Q-025 (stack), Q-027 (teléfono configurable y formato de 7 a 15 números) y Q-028 (sin editar ni borrar médicos y horarios en la v1).
 - Q-029 (nueva, alta): el usuario pidió Next.js + Supabase + Vercel, lo que contradecía 07 (Django + SQLite, solo en local). El usuario lo confirmó el mismo día: se reescribió 07 (BORRADOR) y se ajustaron las referencias de 09. 03 (APROBADO) no cambió.
-- La demo se publica en Vercel solo con datos ficticios. El uso con pacientes reales queda bloqueado por Q-002.
+- La demo se publica en Vercel solo con datos ficticios. El uso con pacientes reales queda fuera del alcance y exige antes una revisión legal (Q-002).
 - Q-004 sigue abierta: el backlog no tiene fechas.
 
 ## Hallazgos al escribir 00-constitucion v2 (2026-12-12)

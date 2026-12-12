@@ -1,5 +1,5 @@
 # 03 · Reglas de negocio (formato EARS)
-Estado: APROBADO (2026-12-11, por el usuario), excepto RN-012 y RN-019, que siguen en BORRADOR hasta resolver Q-002 (prioridad alta).
+Estado: APROBADO (2026-12-11, por el usuario). RN-012 y RN-019 se aprobaron el 2026-12-12, al responder Q-002 para el alcance del proyecto (solo datos ficticios).
 Ajuste 2026-12-11 confirmado por el usuario (Q-023): cambian RN-005 y RN-006; se agregan RN-021 y RN-022.
 Ajuste 2026-12-11 confirmado por el usuario (Q-026): RN-011 cuenta por tipo y número de documento (DNI o CE); RN-012 pide el tipo de documento.
 
@@ -82,11 +82,11 @@ Fuentes: "Intake" = datos del usuario al iniciar el speckit; "Usuario, 2026-12-1
 - **Fuente:** Intake; 04-glosario (cita activa); Usuario, 2026-12-11 (Q-013, Q-026).
 
 ## RN-012 · Datos del paciente al reservar
-- **Estado:** BORRADOR. No se puede aprobar hasta resolver Q-002 (regla de 05-preguntas-abiertas).
+- **Estado:** APROBADA (2026-12-12). Q-002 respondida para el alcance del proyecto; con pacientes reales, antes se revisa con legal.
 - **Enunciado:** CUANDO alguien reserve una cita, EL SISTEMA DEBERÁ exigir nombre, tipo de documento (DNI o CE), número de documento, teléfono y correo de la persona que recibe la atención. El DNI DEBERÁ tener exactamente 8 dígitos; el CE, de 9 a 12 caracteres, solo letras y números. Si es un menor, se usan sus datos y su documento.
 - **Ejemplo que cumple:** Una madre reserva para su hijo Mateo Ruiz (ficticio) con el DNI de Mateo, el teléfono y el correo de contacto.
 - **Contraejemplo que no cumple:** La reserva sin correo o sin documento se rechaza. Un DNI de 7 dígitos ("0000001") o con letras se rechaza. La madre no debe poner su propio DNI para la cita de su hijo.
-- **Fuente:** 02-alcance (F-02, Q-008, Q-009); Usuario, 2026-12-11 (Q-013, Q-019, Q-026). Pendiente: lo que exija la Ley 29733 (Q-002).
+- **Fuente:** 02-alcance (F-02, Q-008, Q-009); Usuario, 2026-12-11 (Q-013, Q-019, Q-026). Q-002 (2026-12-12).
 
 ## RN-013 · Código de cancelación y correo de confirmación
 - **Enunciado:** CUANDO se reserve una cita, EL SISTEMA DEBERÁ generar un código de cancelación único, mostrarlo en pantalla y enviarlo en el correo de confirmación al paciente.
@@ -149,11 +149,11 @@ Fuentes: "Intake" = datos del usuario al iniciar el speckit; "Usuario, 2026-12-1
 ## Privacidad y acceso
 
 ## RN-019 · Solo datos de identificación y contacto
-- **Estado:** BORRADOR. No se puede aprobar hasta resolver Q-002 (regla de 05-preguntas-abiertas).
+- **Estado:** APROBADA (2026-12-12). Q-002 respondida para el alcance del proyecto; con pacientes reales, antes se revisa con legal.
 - **Enunciado:** EL SISTEMA NUNCA DEBERÁ guardar diagnósticos, motivos clínicos, historia clínica ni otros datos de salud del paciente.
 - **Ejemplo que cumple:** La cita guarda médico, fecha, hora, estado y los datos de nombre, DNI, teléfono y correo.
 - **Contraejemplo que no cumple:** El formulario de reserva tiene un campo "motivo de consulta" o "síntomas".
-- **Fuente:** 00-constitucion (principio 1). Pendiente: requisitos de la Ley 29733 (Q-002).
+- **Fuente:** 00-constitucion (principio 1). Q-002 (2026-12-12).
 
 ## RN-020 · Agenda y datos de pacientes solo con sesión
 - **Enunciado:** MIENTRAS no haya una sesión iniciada del personal, EL SISTEMA DEBERÁ ocultar la agenda y los datos de los pacientes. El público solo ve los espacios libres, sin datos de quién reservó.
@@ -166,4 +166,3 @@ Fuentes: "Intake" = datos del usuario al iniciar el speckit; "Usuario, 2026-12-1
 ## Dependencias de preguntas abiertas
 | Regla | Pregunta | Prioridad | Efecto |
 |---|---|---|---|
-| RN-012, RN-019 | Q-002 | alta | No se pueden marcar APROBADAS hasta resolverla (regla de 05). Puede agregar un aviso de privacidad o consentimiento. |

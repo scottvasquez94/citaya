@@ -17,7 +17,7 @@ Origen de las decisiones: el usuario aceptó las recomendaciones del agente para
 Dependencias del proyecto: `next`, `react`, `react-dom`, `@supabase/supabase-js`, `@supabase/ssr`, `nodemailer`. Para desarrollo: `typescript`, `vitest`, `supabase` (CLI). Instalar o agregar dependencias pide aprobación (Q-005).
 
 ## Dónde corre
-- **Demo:** en Vercel, con un proyecto de Supabase en la nube. Solo datos ficticios y correos a Mailtrap (D-002). No se usa con pacientes reales hasta resolver Q-002 (alta).
+- **Demo:** en Vercel, con un proyecto de Supabase en la nube. Solo datos ficticios y correos a Mailtrap (D-002). No se usa con pacientes reales: eso queda fuera del alcance y exige antes una revisión legal (Q-002).
 - **Desarrollo:** `npm run dev` en la computadora del dueño del proyecto, con Supabase local (`npx supabase start`, necesita Docker).
 - **Zona horaria:** todas las reglas de plazos (RN-009, RN-010, RN-014, RN-016, RN-021) se calculan en hora de Lima (UTC−5; Perú no cambia la hora en verano). Vercel corre en UTC, así que la conversión es explícita (D-010).
 - **Idioma de la interfaz:** español (`es-PE`).
@@ -46,7 +46,7 @@ Cada parte es una carpeta en `src/`. La lógica de las reglas vive en `src/<part
 | ID | Decisión | Porqué | Qué cambiaría esta decisión |
 |---|---|---|---|
 | D-001 | Una sola aplicación Next.js (App Router) con pantallas generadas en el servidor y Server Actions. Sin API REST aparte. | Pedido del usuario (Q-029) y stack simple (principio 4): un solo proyecto y un solo lenguaje. | Que se agregue una app móvil (necesitaría una API). |
-| D-002 | La demo se publica en Vercel, solo con datos ficticios y correos a Mailtrap. Con pacientes reales no se usa hasta resolver Q-002. | Pedido del usuario (Q-029). Publicar datos reales de pacientes exige primero lo que diga la Ley 29733. | Resolver Q-002: se agrega lo que pida (aviso, consentimiento, registro del banco de datos). |
+| D-002 | La demo se publica en Vercel, solo con datos ficticios y correos a Mailtrap. Con pacientes reales no se usa (fuera del alcance; Q-002). | Pedido del usuario (Q-029). Publicar datos reales de pacientes exige primero lo que diga la Ley 29733. | Usar la app con pacientes reales: antes, revisión legal de la Ley 29733 (aviso, consentimiento, registro del banco de datos). |
 | D-003 | Base de datos PostgreSQL en Supabase. Los cambios se hacen con migraciones SQL en `supabase/migrations/`. | Viene con Auth, plan gratis y se conecta fácil desde Vercel. | Ninguna previsible. |
 | D-004 | Citas cruzadas (RN-008): índice único sobre (medico_id, fecha, hora_inicio) **solo para citas reservadas** (`create unique index … where estado = 'reservada'`). Si dos reservas llegan a la vez, la segunda falla con el error `23505` y el usuario ve `ESPACIO_TOMADO`. | Principio 2: la base de datos es la última barrera, aunque falle la validación del código. La condición permite volver a reservar un espacio cuya cita se canceló (RN-018). | Ninguna previsible. |
 | D-005 | Reservar, cancelar y quitar una fecha se hacen con funciones SQL (`reservar_cita`, `cancelar_cita`, `quitar_fecha`) llamadas con `rpc`. Cada una corre en una sola transacción. `reservar_cita` toma un bloqueo por documento y fecha (`pg_advisory_xact_lock`) antes de contar las citas activas. | RN-011 no se puede expresar como restricción única. Con el bloqueo, dos reservas del mismo documento a la vez se atienden una después de la otra. `quitar_fecha` cancela las citas en la misma transacción (RN-006). | Ninguna previsible. |
@@ -60,7 +60,7 @@ Cada parte es una carpeta en `src/`. La lógica de las reglas vive en `src/<part
 | D-013 | El teléfono del consultorio que ven los pacientes es un ajuste (`TELEFONO_CONSULTORIO`), con un número ficticio en la demo. El teléfono del paciente acepta de 7 a 15 números, con espacios y "+" al inicio. | Q-027. | Que el consultorio dé su número real. |
 
 ## Seguridad
-- **Datos sensibles:** nombre, documento (DNI o CE), teléfono y correo del paciente (principio 1). No se guardan datos de salud (RN-019). Q-002 (alta) sigue abierta y bloquea el uso con pacientes reales (D-002).
+- **Datos sensibles:** nombre, documento (DNI o CE), teléfono y correo del paciente (principio 1). No se guardan datos de salud (RN-019). Q-002 respondida para el alcance del proyecto: solo datos ficticios; con pacientes reales, antes una revisión legal (D-002).
 - **Dónde están:** en el proyecto de Supabase del dueño del proyecto. En la demo solo hay datos ficticios (principio 5).
 - **Acceso:** las rutas `/recepcion/*` exigen sesión (RN-020). Las páginas públicas solo muestran espacios libres, sin datos de quién reservó. Con un código de cancelación solo se ve su propia cita (RN-015). RLS impide leer tablas con la llave pública (D-011).
 - **Contraseñas:** las guarda cifradas Supabase Auth. Ninguna contraseña aparece en el código, en las pruebas ni en los documentos.
@@ -72,7 +72,6 @@ Cada parte es una carpeta en `src/`. La lógica de las reglas vive en `src/<part
 ## Dependencias de preguntas abiertas
 | Afecta a | Pregunta | Prioridad | Efecto |
 |---|---|---|---|
-| Seguridad, modelo de datos, D-002 | Q-002 | alta | Puede agregar un campo de consentimiento o un aviso de privacidad en la reserva. Bloquea el uso con pacientes reales. |
 
 ---
 

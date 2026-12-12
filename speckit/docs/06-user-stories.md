@@ -28,7 +28,7 @@ Roles: **paciente** (sin cuenta), **recepcionista** (con sesión) y **sistema** 
   - DADO el mismo espacio CUANDO el paciente envía el formulario sin correo o sin documento ENTONCES la reserva se rechaza e indica el dato que falta.
   - DADO que el DNI 00000001 ya tiene 2 citas activas el lunes 14/12 CUANDO intenta una tercera ese día ENTONCES se rechaza con un mensaje de límite diario.
   - DADO que son las 9:50 CUANDO el paciente intenta reservar la cita de las 10:00 ENTONCES se rechaza (falta menos de 1 hora).
-- **Pendiente:** Q-002 (aviso de privacidad o consentimiento en el formulario). Q-019 respondida: DNI (8 dígitos) o CE (9 a 12 caracteres).
+- **Q-002 respondida** (2026-12-12): el formulario muestra el aviso de demostración (solo datos ficticios). Q-019 respondida: DNI (8 dígitos) o CE (9 a 12 caracteres).
 
 ## US-003 · Dos pacientes eligen el mismo espacio a la vez (rol: paciente)
 - **DADO** que el espacio del Dr. A del lunes 14/12 a las 9:00 está libre

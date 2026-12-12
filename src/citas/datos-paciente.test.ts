@@ -1,4 +1,4 @@
-// T-021 · Regla validarDatosPaciente (RN-012, en BORRADOR por Q-002; Q-019,
+// T-021 · Regla validarDatosPaciente (RN-012; Q-019,
 // Q-026, Q-027, D-013). Datos ficticios.
 import { describe, expect, it } from "vitest";
 import { validarDatosPaciente, type DatosPaciente } from "./reglas";

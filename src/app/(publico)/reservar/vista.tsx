@@ -123,9 +123,9 @@ export function VistaReserva({
         <label htmlFor="correo">Correo (obligatorio)</label>
         {mensaje("correo")}
         <input type="email" autoComplete="email" maxLength={254} {...campo("correo")} />
-        {/* T-055 · Q-002 (alta) sigue abierta: mientras sea una demo, solo se
-            avisa que no se usen datos reales. El aviso de privacidad o el
-            consentimiento que pida la Ley 29733 van aquí cuando legal responda. */}
+        {/* T-055 · Q-002: el proyecto solo usa datos ficticios, así que se
+            avisa que no se usen datos reales. Con pacientes reales, antes se
+            revisa con legal la Ley 29733 (aviso de privacidad o consentimiento). */}
         <p className="aviso-privacidad aviso mt-6 border-alerta/30 bg-alerta-fondo text-sm text-alerta">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {AVISO_DEMO}

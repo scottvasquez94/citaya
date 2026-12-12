@@ -34,6 +34,6 @@ Módulos: Médicos y horarios, Citas (reservar, cancelar, consultar) y Pacientes
 - Consultorio pequeño con 2 médicos.
 - Horario general del consultorio: de lunes a sábado, de 8:00 a 18:00, con citas de 30 minutos. Se detalla en `03-reglas-de-negocio`.
 - Volumen aproximado de citas: pendiente (Q-003).
-- Legal: los datos de salud son sensibles. En v1 solo se guardan datos de identificación y contacto (nombre, documento —DNI o CE—, teléfono y correo), nunca diagnósticos. Se debe revisar con alguien de legal qué exige la Ley de Protección de Datos Personales (Ley 29733) para este caso (Q-002).
+- Legal: los datos de salud son sensibles. En v1 solo se guardan datos de identificación y contacto (nombre, documento —DNI o CE—, teléfono y correo), nunca diagnósticos. Se debe revisar con alguien de legal qué exige la Ley de Protección de Datos Personales (Ley 29733) para este caso (Q-002). Respondida para el alcance del proyecto (2026-12-12): solo datos ficticios; con pacientes reales, antes se revisa con legal.
 - Datos de prueba: nunca contraseñas, llaves ni datos reales de pacientes; solo nombres ficticios.
 - Contexto del proyecto: es el proyecto final de un diplomado. Se prefiere un stack simple; se decide en `07-architecture`.

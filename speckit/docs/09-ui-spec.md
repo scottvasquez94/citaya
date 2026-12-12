@@ -110,7 +110,7 @@ Las funciones de `reglas.ts` y `servicios.ts` (07, D-010) devuelven un código d
   - Teléfono · texto (`type="tel"`) · obligatorio · de 7 a 15 números; se aceptan espacios y el signo "+" al inicio (Q-027 respondida, 07 D-013).
   - Correo · correo (`type="email"`) · obligatorio · formato de correo válido.
   - No hay campos de motivo de consulta, síntomas ni otros datos de salud (RN-019).
-  - Aviso de privacidad o casilla de consentimiento: **pendiente de Q-002 (alta)**. Se reserva un espacio en el formulario, justo antes del botón. Mientras sea una demo, ahí se muestra: "Esta es una demostración. No ingrese datos reales." (T-055, versión demo; 2026-12-11).
+  - Aviso, justo antes del botón (Q-002, respondida para el alcance del proyecto): se muestra "Esta es una demostración. No ingrese datos reales." (T-055, versión demo; 2026-12-11).
 - **Texto de ayuda:** "Escriba los datos de la persona que recibirá la atención. Si la cita es para un menor, use su documento." (RN-012)
 - **Mensajes de error:** `DATO_OBLIGATORIO`, `NOMBRE_LONGITUD`, `DNI_INVALIDO`, `CE_INVALIDO`, `TELEFONO_INVALIDO`, `CORREO_INVALIDO`, `LIMITE_DIARIO`, `ESPACIO_TOMADO`, `ESPACIO_NO_DISPONIBLE`, `ANTICIPACION_INSUFICIENTE`.
 - **Accesibilidad:** cada campo tiene su `<label>` y un `autocomplete` adecuado (`name`, `tel`, `email`). El tipo de documento es un `<fieldset>`. El número de documento usa `inputmode="numeric"` cuando el tipo es DNI. Si hay errores, el foco va al resumen de errores.
@@ -205,7 +205,7 @@ Las funciones de `reglas.ts` y `servicios.ts` (07, D-010) devuelven un código d
   - Se llega desde un espacio "Libre" de P-09. Arriba se muestra el resumen de la cita: "Dra. B · martes 15/12/2026 · 11:00".
   - No aplica la anticipación de 1 hora (RN-021). Si el espacio ya empezó, se muestra `ESPACIO_INICIADO`.
   - **Con datos (éxito):** vuelve a P-09 con el mensaje "Cita reservada. Código: K7MQ 2XPA. Díctelo al paciente." Si el correo falló, se agrega "No se pudo enviar el correo" y la cita queda marcada (RN-022).
-- **Campos:** los mismos de P-03 y con las mismas validaciones (RN-012). El aviso de privacidad o el consentimiento que pida Q-002 también puede aplicar aquí: pendiente. Mientras sea una demo, muestra el mismo aviso de demostración que P-03.
+- **Campos:** los mismos de P-03 y con las mismas validaciones (RN-012). Muestra el mismo aviso de demostración que P-03 (Q-002).
 - **Mensajes de error:** `DATO_OBLIGATORIO`, `NOMBRE_LONGITUD`, `DNI_INVALIDO`, `CE_INVALIDO`, `TELEFONO_INVALIDO`, `CORREO_INVALIDO`, `LIMITE_DIARIO`, `ESPACIO_TOMADO`, `ESPACIO_INICIADO`, `ESPACIO_NO_DISPONIBLE`.
 - **Accesibilidad:** igual que P-03. Hay un botón "Volver a la agenda" que no envía el formulario.
 
@@ -290,4 +290,3 @@ Las funciones de `reglas.ts` y `servicios.ts` (07, D-010) devuelven un código d
 ## Dependencias de preguntas abiertas
 | Pantalla | Pregunta | Prioridad | Efecto |
 |---|---|---|---|
-| P-03, P-10 | Q-002 | alta | Puede agregar un aviso de privacidad o una casilla de consentimiento antes del botón de reservar. |

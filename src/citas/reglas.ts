@@ -101,7 +101,7 @@ const TELEFONO = /^\+?[\d ]+$/;
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * RN-012 (BORRADOR por Q-002), Q-019, Q-026, D-013:
+ * RN-012, Q-019, Q-026, D-013:
  * - nombre: obligatorio, de 2 a 100 caracteres;
  * - tipo de documento: DNI o CE;
  * - número: sin espacios y en mayúsculas; DNI de 8 números, CE de 9 a 12

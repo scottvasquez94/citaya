@@ -1,0 +1,27 @@
+[project]
+name = "citaya-agentes"
+version = "0.1.0"
+description = "Herramientas para agentes de IA de CitaYa: servidores MCP y RAG (módulo 2, D-015)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp",
+    "chromadb",
+    "psycopg[binary]",
+]
+
+[project.scripts]
+# Un comando por servidor MCP (stdio) y los del RAG (D-015, D-021, D-022).
+# Cada módulo se crea en su tarea: T-067 (archivos), T-072 en adelante (db), T-075 en adelante (contexto).
+citaya-archivos = "citaya_agentes.archivos.servidor:main"
+citaya-db = "citaya_agentes.db.servidor:main"
+citaya-contexto = "citaya_agentes.contexto.servidor:main"
+indexar = "citaya_agentes.contexto.indexar:main"
+evaluar = "citaya_agentes.contexto.evaluar:main"
+clave-agente = "citaya_agentes.db.clave:main"
+
+[tool.poetry]
+packages = [{ include = "citaya_agentes" }]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

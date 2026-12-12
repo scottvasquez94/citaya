@@ -36,6 +36,13 @@ Estado: APROBADO (2026-12-11, por el usuario)
 | Q-031 | **Cambio en 09-ui-spec (APROBADO).** P-13 tiene el texto "El Dr. A no atiende ese día." para quitar una fecha en la que el médico no tiene horario, pero el catálogo de errores no le asigna un código. ¿Se agrega? | Dueño del proyecto | baja | respondida | Sí: `MEDICO_NO_ATIENDE`, "<médico> no atiende ese día." (2026-12-11, al trabajar T-014). |
 | Q-032 | RN-009 dice "dentro de los próximos 30 días". ¿El día 30 cuenta? Ej.: hoy 11/12, ¿se puede reservar el 10/01? | Dueño del proyecto | baja | respondida | Respondida el 2026-12-11 (el dueño aceptó la recomendación): hoy y el día 30 cuentan. Con hoy = 11/12 se reserva hasta el 10/01 inclusive, como ya muestra P-01 en 09. Sin cambios en el código (T-017). |
 | Q-033 | **Posible cambio en 09-ui-spec (APROBADO).** P-03 pide un nombre de paciente de 2 a 100 caracteres, pero el catálogo de errores no tiene código para un nombre muy corto o muy largo (igual que Q-030 con el médico). ¿Se agrega `NOMBRE_LONGITUD`: "El nombre debe tener de 2 a 100 caracteres."? | Dueño del proyecto | baja | respondida | Respondida el 2026-12-11 (el dueño aceptó la recomendación): se agrega `NOMBRE_LONGITUD`, "El nombre debe tener de 2 a 100 caracteres.", al catálogo de 09 y a P-03 y P-10. El código ya lo usaba (T-021, T-040). |
+| Q-034 | ¿El docente validó CitaYa como "caso propio" del módulo 2? Se pide como mínimo 4 tablas relacionadas y una escritura con reglas de negocio. | Dueño del proyecto (con el docente) | media | respondida | Respondida el 2026-12-12: el docente aceptó CitaYa como caso propio. Las 4 tablas son `medicos`, `horarios_atencion`, `fechas_quitadas` y `citas`. La escritura con reglas de negocio es la de la app (`reservar_cita`), así que los MCP siguen de solo lectura (07 v2, D-017). |
+| Q-035 | ¿Qué cambio pequeño hace el agente en la app durante la demo del módulo 2 (F-16), usando el RAG para encontrar la regla, el código y las pruebas? | Dueño del proyecto | baja | abierta | — |
+| Q-036 | F-14 (02 v2) quita de las vistas el documento, el teléfono y el correo. 07 v2 también quita, de forma provisional, el **nombre del paciente** (principio 1) y el **código de cancelación** (RN-015: con él se cancela una cita ajena). ¿Está bien? Recomendación: sí a las dos cosas. | Dueño del proyecto | baja | respondida | Respondida el 2026-12-12 (el dueño aceptó la recomendación): la vista `agente.citas` no trae el nombre del paciente ni el código de cancelación (07 v2). |
+| Q-037 | RAG (07 v2, D-021 y D-022): ¿se usa el modelo de embeddings por defecto de Chroma (local, sin dependencias nuevas, entrenado sobre todo en inglés) o uno multilingüe (dependencia nueva, pide aprobación)? ¿Cuál es la meta de acierto? Recomendación: empezar con el modelo por defecto, con meta de 8 de 10 preguntas con la fuente correcta entre los 5 primeros resultados, y cambiar de modelo solo si no se llega. | Dueño del proyecto | baja | respondida | Respondida el 2026-12-12 (el dueño aceptó la recomendación): modelo por defecto de Chroma; meta de 8 de 10 preguntas con la fuente correcta entre los 5 primeros resultados. Si no se llega, se ajustan los fragmentos y después se propone un modelo multilingüe, con aprobación (07 v2, D-021 y D-022). |
+| Q-038 | 00-constitucion v2: ¿el agente puede registrar los servidores MCP en `.mcp.json` y en la configuración de Codex y Gemini sin pedir aprobación? Esos archivos solo llevan el comando `poetry -C agentes run ...`, sin secretos. Recomendación: sí; activar cada servidor en su cliente lo aprueba el dueño (Claude Code ya lo pide la primera vez). | Dueño del proyecto | baja | respondida | Respondida el 2026-12-12: sí (00 v2). |
+| Q-039 | 00-constitucion v2: ¿el agente puede, sin pedir aprobación, aplicar la migración del esquema `agente` en Supabase **local** y correr `poetry run indexar`, `poetry run evaluar` y las pruebas de `agentes/`? Recomendación: sí en local (solo leen o crean una migración nueva, ya permitida por Q-005); en la nube, nunca sin aprobación. | Dueño del proyecto | baja | respondida | Respondida el 2026-12-12: sí, solo en local; en la nube, nunca sin aprobación (00 v2). |
+| Q-040 | ¿Cómo se instala Poetry (T-059)? En esta computadora no hay `pipx` ni `brew`; Python 3.12 sí está. Opciones: (a) el instalador oficial de Poetry, ejecutado con Python 3.12; (b) instalar primero `pipx` con `pip` y después Poetry con `pipx`. Recomendación: (a), porque no agrega otra herramienta. En los dos casos, instalar pide aprobación (00 v2). | Dueño del proyecto | media | respondida | (a) el instalador oficial con Python 3.12; el usuario también aprobó T-059 y T-060 (2026-12-12). |
 
 Regla: ninguna regla RN-NNN puede marcarse APROBADA si depende de una pregunta abierta de prioridad alta.
 
@@ -43,9 +50,9 @@ Regla: ninguna regla RN-NNN puede marcarse APROBADA si depende de una pregunta a
 | ID | Prioridad | Bloquea o afecta a | Cuándo se resuelve |
 |---|---|---|---|
 | Q-002 | alta | 03 (RN-012, RN-019), 06 (US-002, US-007), 07 (datos sensibles, D-002), 09 (P-03 y P-10), 08 (T-055 bloqueada) | Antes de aprobar 03 y antes de usar la app con pacientes reales. Depende de una consulta a legal. |
-| Q-001 | media | 01-project-brief | Cuando el dueño del proyecto lo defina. |
 | Q-004 | media | 00-constitucion, 08-backlog (planificación por semanas) | Antes de empezar las tareas de 08. |
 | Q-003 | baja | 01-project-brief | Cuando el dueño del proyecto lo defina. Ya no afecta a 07: las reglas limitan la carga a 40 citas diarias como máximo. |
+| Q-035 | baja | 02-alcance v2 (F-16), 08-backlog (T-086, T-087) | Después de construir los MCP y el RAG. |
 
 ## Hallazgos de la revisión entre documentos (2026-12-11)
 - **01-project-brief, "Contexto del negocio":** usaba "horario de atención" para el horario general del consultorio (lunes a sábado, de 8:00 a 18:00). En 04-glosario, "horario de atención" es el bloque semanal de cada médico. Se cambió el texto del brief a "horario general del consultorio". Solo se cambió la palabra; la regla no cambió.
@@ -83,3 +90,17 @@ Regla: ninguna regla RN-NNN puede marcarse APROBADA si depende de una pregunta a
 - Q-029 (nueva, alta): el usuario pidió Next.js + Supabase + Vercel, lo que contradecía 07 (Django + SQLite, solo en local). El usuario lo confirmó el mismo día: se reescribió 07 (BORRADOR) y se ajustaron las referencias de 09. 03 (APROBADO) no cambió.
 - La demo se publica en Vercel solo con datos ficticios. El uso con pacientes reales queda bloqueado por Q-002.
 - Q-004 sigue abierta: el backlog no tiene fechas.
+
+## Hallazgos al escribir 00-constitucion v2 (2026-12-12)
+- La v1 de 00 (APROBADA) no cambió. La v2 se agregó al final, en BORRADOR, con los principios 6 a 9: los de la v1 pesan más.
+- Nuevas: Q-038 (registrar los MCP sin aprobación) y Q-039 (migración local, índice y evaluación sin aprobación), las dos respondidas "sí" por el usuario el mismo día.
+- Sin contradicciones con 02 v2 ni con 07 v2. La descarga del modelo de embeddings ya estaba aprobada con Q-037.
+
+## Hallazgos al escribir 08-backlog v2 (2026-12-12)
+- Nueva: Q-040 (cómo instalar Poetry; no hay `pipx` ni `brew`).
+- La v2 no tiene RN ni US: cada tarea cubre una F-NNN o una D-NNN. Es una adaptación de la regla del backlog, anotada en 08 v2.
+- La migración del esquema `agente` vive en `supabase/migrations/`, así que el próximo `supabase db push --remote` la llevaría a la nube. 00 v2 ya pide aprobación para eso; quedó anotado en T-068. D-019 cubre el caso: el rol no tiene contraseña en la nube.
+- `default_transaction_read_only` lo puede apagar el propio rol en su sesión. Por eso la prueba de T-069 exige que la escritura falle también sin esa barrera (el rol no tiene permiso de escritura).
+- La regla "los MCP no escriben archivos" tiene una sola barrera de código (no existe ninguna herramienta que escriba). Anotado en 08 v2.
+- Detalles técnicos **provisionales** sin pregunta: un `;` final se acepta en `consultar`, `n` de 1 a 10 en `buscar_contexto`, URL de las pruebas tomada de `supabase status`, ubicación de la configuración de Codex.
+- Sin contradicciones con 00 v2, 02 v2 ni 07 v2.

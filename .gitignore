@@ -24,3 +24,9 @@ npm-debug.log*
 
 # Ajustes personales de Claude Code
 .claude/settings.local.json
+
+# Módulo 2: agentes/ (D-015, D-020, D-021). agentes/.env ya lo cubre .env*
+agentes/.venv/
+agentes/chroma/
+agentes/auditoria/
+__pycache__/

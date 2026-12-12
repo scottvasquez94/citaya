@@ -1,5 +1,5 @@
 # 02 · Alcance
-Estado: APROBADO
+Estado: APROBADO (v1). Versión 2 APROBADO (2026-12-12, por el usuario).
 
 ## Entra en la versión 1
 | ID | Funcionalidad | Motivo |
@@ -37,3 +37,28 @@ Estado: APROBADO
 - El DNI identifica al paciente. Sirve para aplicar la regla de "máximo 2 citas activas por paciente el mismo día". Confirmado (Q-008): se guarda el DNI.
 - Si el paciente pierde su código de cancelación, llama a recepción y la recepcionista cancela la cita por él (F-08). Confirmado (Q-010).
 - El horario de atención se repite cada semana (Q-016). Para un feriado o una vacación, la recepcionista quita el horario del médico en esa fecha concreta, de preferencia antes de que alguien reserve (F-11). Si ya hay citas en ese horario, el sistema las cancela y envía un correo a cada paciente (Q-012).
+
+## Versión 2: herramientas para agentes (módulo 2 del diplomado)
+Estado: APROBADO (2026-12-12, por el usuario). La app de la v1 no cambia. La v2 agrega herramientas para el **desarrollador**, que permiten a un agente de IA (Claude, Codex, Gemini) entender y consultar el proyecto con seguridad. Los pacientes y la recepcionista no las usan.
+
+### Entra en la versión 2
+| ID | Funcionalidad | Motivo |
+|---|---|---|
+| F-12 | `AGENTS.md` en la raíz es la fuente única de instrucciones para cualquier agente; `CLAUDE.md` lo importa. | Módulo 2, sesión 1. Un solo archivo que sirve para todos los agentes. |
+| F-13 | Servidor MCP **citaya-archivos**: el agente lista y lee archivos del repositorio, solo en lectura y sin salir de la carpeta. Bloquea `.env*`, llaves, `.git` y las carpetas generadas. | Módulo 2, sesión 3. Cumple la regla de que nunca se leen `.env*` ni llaves. |
+| F-14 | Servidor MCP **citaya-db**: el agente consulta la base de datos **local**, solo en lectura, sobre vistas **sin datos personales** (sin documento, teléfono ni correo). Acepta una sola sentencia `SELECT` por consulta, devuelve como máximo 50 filas y registra cada consulta en una auditoría. | Módulo 2, sesión 4. Decisión del usuario: sin escritura por MCP (2026-12-12). Sin datos personales por Q-002. |
+| F-15 | Servidor MCP **citaya-contexto** (RAG): el agente busca por significado en las specs (un fragmento por ID: RN, US, T, Q) y en el código. Se mide el acierto con preguntas de prueba. | Módulo 2, sesión 5. |
+| F-16 | Demo de punta a punta, con la bitácora del trabajo (`docs/bitacora.md`). | Rúbrica del módulo 2: "Bitácora y demo". |
+
+### Queda fuera de la versión 2 (y por qué)
+| Funcionalidad | Motivo | Cuándo se revisa |
+|---|---|---|
+| Que el agente reserve, cancele o modifique datos por MCP | Decisión del usuario (2026-12-12): solo lectura. Reservar y cancelar siguen pasando por la app, que aplica las reglas de 03. | No definido. |
+| Conectar los agentes a la base de producción (Supabase en la nube) | 00-constitucion: el agente nunca toca la configuración de producción sin aprobación. Los MCP trabajan solo con la base local. | No definido. |
+| Un asistente o chat de IA para pacientes dentro de la app | No lo pide el módulo 2. La v2 son herramientas para el desarrollador. | No definido. |
+
+### Supuestos de la versión 2
+- Las herramientas se hacen en **Python 3.12 con Poetry**, en la carpeta `agentes/`, separada de la app Next.js. Decisión del usuario (2026-12-12). Python 3.15 queda descartado porque `chromadb` todavía no lo soporta.
+- Las dependencias nuevas `mcp`, `chromadb` y `psycopg` están aprobadas por el usuario (2026-12-12), solo dentro de `agentes/`.
+- El trabajo del módulo 2 se entrega sobre CitaYa como "caso propio" (decisión del usuario, 2026-12-12). El docente lo aceptó (Q-034, respondida el 2026-12-12).
+- El cambio pequeño que el agente hace en la app durante la demo se decide después de construir los MCP y el RAG (Q-035).

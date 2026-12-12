@@ -83,6 +83,7 @@ describe("P-10 (T-047)", () => {
       />,
     );
     expect(html).toContain("<h1>Reservar en nombre del paciente</h1>");
+    expect(html).toContain("Esta es una demostración. No ingrese datos reales."); // T-055 (versión demo)
     expect(html).toContain("Dr. A · lunes 14/12/2026 · 11:00");
     expect(html).toMatch(/<\/form><p><a href="\/recepcion\/agenda\?fecha=2026-12-14"[^>]*>Volver a la agenda<\/a>/);
   });

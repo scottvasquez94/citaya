@@ -2,8 +2,12 @@
 // viene de la Server Action. Sin campos de salud (RN-019).
 import type { ReactNode } from "react";
 import type { CampoPaciente } from "../../../citas/reglas";
+import { TriangleAlert } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { EstadoReserva } from "./estado";
+
+/** T-055 (versión demo de Q-002). */
+export const AVISO_DEMO = "Esta es una demostración. No ingrese datos reales.";
 
 type Espacio = { medico: string; fecha: string; hora: string };
 
@@ -119,9 +123,13 @@ export function VistaReserva({
         <label htmlFor="correo">Correo (obligatorio)</label>
         {mensaje("correo")}
         <input type="email" autoComplete="email" maxLength={254} {...campo("correo")} />
-
-        {/* Q-002 (alta): aquí va el aviso de privacidad o la casilla de consentimiento. */}
-        <div className="aviso-privacidad" />
+        {/* T-055 · Q-002 (alta) sigue abierta: mientras sea una demo, solo se
+            avisa que no se usen datos reales. El aviso de privacidad o el
+            consentimiento que pida la Ley 29733 van aquí cuando legal responda. */}
+        <p className="aviso-privacidad aviso mt-6 border-alerta/30 bg-alerta-fondo text-sm text-alerta">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          {AVISO_DEMO}
+        </p>
 
         <div className="acciones">
           {boton ?? (

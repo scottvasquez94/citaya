@@ -63,6 +63,14 @@ describe("P-03 (T-040)", () => {
     expect(html).not.toContain("<textarea");
   });
 
+  it("T-055 · Q-002 (versión demo): antes del botón dice que es una demostración y que no se ingresen datos reales", () => {
+    const html = pintar(ESTADO_INICIAL);
+    const aviso = "Esta es una demostración. No ingrese datos reales.";
+    expect(html).toContain(aviso);
+    expect(html.indexOf(aviso)).toBeLessThan(html.indexOf("Reservar cita</button>"));
+    expect(html.indexOf(aviso)).toBeGreaterThan(html.indexOf('id="correo"'));
+  });
+
   it("muestra el resumen de la cita, la ayuda y las etiquetas con (obligatorio)", () => {
     const html = pintar(ESTADO_INICIAL);
     expect(html).toContain("Dr. A · lunes 14/12/2026 · 9:00");

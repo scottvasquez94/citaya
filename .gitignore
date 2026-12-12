@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# Secretos: nunca se suben (D-008). Solo .env.example va al repositorio.
+.env*
+!.env.example
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Sistema
+.DS_Store
+npm-debug.log*
+
+# Ajustes personales de Claude Code
+.claude/settings.local.json

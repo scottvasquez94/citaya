@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "citaya-archivos": {
+      "type": "stdio",
+      "command": "poetry",
+      "args": ["-C", "agentes", "run", "citaya-archivos"]
+    },
+    "citaya-db": {
+      "type": "stdio",
+      "command": "poetry",
+      "args": ["-C", "agentes", "run", "citaya-db"]
+    },
+    "citaya-contexto": {
+      "type": "stdio",
+      "command": "poetry",
+      "args": ["-C", "agentes", "run", "citaya-contexto"]
+    }
+  }
+}

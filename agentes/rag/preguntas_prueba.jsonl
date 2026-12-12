@@ -1,0 +1,10 @@
+{"pregunta": "¿Cuántas citas activas puede tener un paciente el mismo día?", "fuente": "RN-011"}
+{"pregunta": "¿Hasta cuándo puede el paciente cancelar su cita por la web?", "fuente": "RN-014"}
+{"pregunta": "¿Cuánto dura cada cita?", "fuente": "RN-001"}
+{"pregunta": "¿Qué pasa con las citas reservadas si la recepcionista quita el horario de un médico en una fecha?", "fuente": "RN-006"}
+{"pregunta": "¿Qué pasa si dos pacientes eligen el mismo espacio al mismo tiempo?", "fuente": "US-003"}
+{"pregunta": "¿Qué pasa si el correo de confirmación no se puede enviar?", "fuente": "RN-022"}
+{"pregunta": "¿Dónde se guardan los secretos y la llave service_role de Supabase?", "fuente": "D-008"}
+{"pregunta": "¿Con qué rol se conecta el MCP de base de datos y qué permisos tiene?", "fuente": "D-017"}
+{"pregunta": "¿Qué datos del paciente se piden al reservar?", "fuente": "RN-012"}
+{"pregunta": "¿Dónde está la función SQL que reserva una cita?", "fuente": "supabase/migrations/20261211185725_funcion_reservar_cita.sql"}

@@ -1,0 +1,17 @@
+{
+  "contextFileName": "AGENTS.md",
+  "mcpServers": {
+    "citaya-archivos": {
+      "command": "poetry",
+      "args": ["-C", "agentes", "run", "citaya-archivos"]
+    },
+    "citaya-db": {
+      "command": "poetry",
+      "args": ["-C", "agentes", "run", "citaya-db"]
+    },
+    "citaya-contexto": {
+      "command": "poetry",
+      "args": ["-C", "agentes", "run", "citaya-contexto"]
+    }
+  }
+}

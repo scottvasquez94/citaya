@@ -1,0 +1,11 @@
+[mcp_servers.citaya-archivos]
+command = "poetry"
+args = ["-C", "agentes", "run", "citaya-archivos"]
+
+[mcp_servers.citaya-db]
+command = "poetry"
+args = ["-C", "agentes", "run", "citaya-db"]
+
+[mcp_servers.citaya-contexto]
+command = "poetry"
+args = ["-C", "agentes", "run", "citaya-contexto"]

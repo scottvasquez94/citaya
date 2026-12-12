@@ -4,7 +4,7 @@ Proyecto: CitaYa — reservas de citas web para un consultorio pequeño (2 médi
 Modo: A (nuevo)
 Fase actual: TODO LISTO (v2: módulo 2, MCP + RAG; APROBADA por el usuario el 2026-12-12; construida y ensayada)
 Siguiente documento: ninguno. v2 APROBADA por el usuario (2026-12-12). Construcción de la v2 (2026-12-12): T-059 a T-085 hechas (RAG en 9 de 10 con el modelo multilingüe, Q-041); T-086 y T-087 hechas en el ensayo completo de la demo (bitácora): las 29 tareas de la v2 están hechas. Pruebas: 192 de `agentes/` OK y 485 de la app OK. El dueño ya puso `clave-agente` y `agentes/.env`, y activó los 3 MCP en Claude Code; falta activarlos en Codex y Gemini si se muestran. Q-035 a Q-041 respondidas; la v2 no tiene preguntas abiertas.
-v1:  Todos APROBADOS (2026-12-11). App publicada en Vercel (T-054). Q-002 respondida (2026-12-12) para el alcance del proyecto: solo datos ficticios; RN-012 y RN-019 aprobadas; T-055 en versión demo es la final; H-01 cerrado. Con pacientes reales, antes una revisión legal. Q-003 respondida (hasta 8 citas por día, 2026-12-12). Abierta: Q-004 (entrega aproximada: fines de febrero o marzo de 2027, sin confirmar).
+v1:  Todos APROBADOS (2026-12-11). App publicada en Vercel (T-054). Q-002 respondida (2026-12-12) para el alcance del proyecto: solo datos ficticios; RN-012 y RN-019 aprobadas; T-055 en versión demo es la final; H-01 cerrado. Con pacientes reales, antes una revisión legal. Q-003 respondida (no aplica: lo deciden los horarios, 2026-12-12). Abierta: Q-004 (entrega aproximada: fines de febrero o marzo de 2027, sin confirmar).
 
 | # | Documento | Estado | Fecha | Preguntas abiertas |
 |---|---|---|---|---|

@@ -3,7 +3,7 @@
 Proyecto: CitaYa — reservas de citas web para un consultorio pequeño (2 médicos). Proyecto final de diplomado; stack simple.
 Modo: A (nuevo)
 Fase actual: TODO LISTO
-Siguiente documento: ninguno. Todos APROBADOS (2026-12-11). App publicada en Vercel (T-054). Queda H-01 = Q-002 (alta): RN-012 y RN-019 en BORRADOR; T-055 hecha solo en versión demo (aviso de demostración). Q-001 respondida; abiertas Q-002, Q-003 y Q-004.
+Siguiente documento: ninguno. Todos APROBADOS (2026-12-11). App publicada en Vercel (T-054). Queda H-01 = Q-002 (alta): RN-012 y RN-019 en BORRADOR; T-055 hecha solo en versión demo (aviso de demostración). Q-001 respondida; abiertas Q-002, Q-003 y Q-004 (entrega aproximada: fines de febrero o marzo de 2027, sin confirmar).
 
 | # | Documento | Estado | Fecha | Preguntas abiertas |
 |---|---|---|---|---|

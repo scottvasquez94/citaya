@@ -9,7 +9,7 @@ Revisión hecha por el agente contra el checklist final. Las reglas, las histori
 | 00-constitucion | APROBADO | Usuario | 2026-12-11 | Q-004. H-02 y H-03 corregidos. |
 | 02-alcance | APROBADO | Usuario | 2026-12-10 | Ninguno. Se agregó F-11 con confirmación del usuario (Q-017). |
 | 04-glosario | APROBADO | Usuario | 2026-12-11 | Ninguno. H-03, H-04 y H-05 corregidos. |
-| 05-preguntas-abiertas | APROBADO | Usuario | 2026-12-11 | 3 abiertas: Q-002 (alta), Q-003 (baja), Q-004 (media); Q-001 respondida el 2026-12-11. H-06 corregido. |
+| 05-preguntas-abiertas | APROBADO | Usuario | 2026-12-11 | 3 abiertas: Q-002 (alta), Q-003 (baja), Q-004 (media; aproximada: fines de febrero o marzo de 2027, sin confirmar); Q-001 respondida el 2026-12-11. H-06 corregido. |
 | 03-reglas-de-negocio | APROBADO (excepto RN-012 y RN-019) | Usuario | 2026-12-11 | RN-001 a RN-022, todas con EARS, ejemplo, contraejemplo y fuente. Q-002 (alta) impide aprobar RN-012 y RN-019. |
 | 06-user-stories | APROBADO | Usuario | 2026-12-11 | US-001 a US-012, todas con DADO/CUANDO/ENTONCES, reglas y contraejemplo. Las 22 reglas aparecen en al menos una historia. Abierta: Q-002 (alta). |
 | 07-architecture | APROBADO | Usuario | 2026-12-11 | Next.js + Supabase + Vercel (solo datos ficticios) + Mailtrap; D-001 a D-013. Sin restos del stack anterior fuera de la nota de cambio. Abierta: Q-002 (alta). |

@@ -2,6 +2,7 @@
 // viene de la Server Action. Sin campos de salud (RN-019).
 import type { ReactNode } from "react";
 import type { CampoPaciente } from "../../../citas/reglas";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { EstadoReserva } from "./estado";
 
 type Espacio = { medico: string; fecha: string; hora: string };
@@ -122,11 +123,17 @@ export function VistaReserva({
         {/* Q-002 (alta): aquí va el aviso de privacidad o la casilla de consentimiento. */}
         <div className="aviso-privacidad" />
 
-        <p>{boton ?? <button type="submit">Reservar cita</button>}</p>
+        <div className="acciones">
+          {boton ?? (
+            <Button type="submit" size="lg">
+              Reservar cita
+            </Button>
+          )}
+        </div>
       </form>
       {volver && (
         <p>
-          <a href={volver.href} className="boton boton-secundario">
+          <a href={volver.href} className={buttonVariants({ variant: "outline" })}>
             {volver.texto}
           </a>
         </p>

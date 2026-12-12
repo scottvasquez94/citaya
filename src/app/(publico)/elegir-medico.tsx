@@ -5,6 +5,7 @@ import { dentroDelPlazo } from "../../citas/reglas";
 import { esFechaValida } from "../../compartido/hora-lima";
 import { formatearFecha } from "../../correos/formato";
 import type { Medico } from "../../medicos/servicios";
+import { Button } from "@/components/ui/button";
 import { LlameAlConsultorio } from "../telefono";
 
 export type Eleccion = { medico?: string; fecha?: string };
@@ -57,6 +58,7 @@ export function ElegirMedico({
   return (
     <>
       <h1>Reservar cita</h1>
+      <p className="ayuda">Elija el médico y el día. Después verá las horas libres.</p>
       <form method="get" action="/" noValidate>
         <fieldset aria-describedby={errores.medico ? "error-medico" : undefined}>
           <legend>Médico (obligatorio)</legend>
@@ -77,7 +79,7 @@ export function ElegirMedico({
               />
               <label htmlFor={`medico-${m.id}`}>
                 {m.nombre}
-                {m.especialidad && <span className="ayuda"> · {m.especialidad}</span>}
+                {m.especialidad && <span className="ayuda block"> {m.especialidad}</span>}
               </label>
             </div>
           ))}
@@ -103,9 +105,11 @@ export function ElegirMedico({
           aria-describedby={errores.fecha ? "error-fecha rango-fecha" : "rango-fecha"}
         />
 
-        <p>
-          <button type="submit">Ver horarios libres</button>
-        </p>
+        <div className="acciones">
+          <Button type="submit" size="lg">
+            Ver horarios libres
+          </Button>
+        </div>
       </form>
     </>
   );

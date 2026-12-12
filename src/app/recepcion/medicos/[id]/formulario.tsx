@@ -1,6 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import { Button } from "@/components/ui/button";
 import type { FichaDeMedico } from "../../../../medicos/servicios";
 import type { Aviso } from "../../aviso";
 import { accionAgregarHorario, accionElegirFecha } from "./acciones";
@@ -10,9 +11,9 @@ import { VistaFicha } from "./vista";
 function Boton({ texto, enviando }: { texto: string; enviando: string }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending}>
+    <Button type="submit" disabled={pending}>
       {pending ? enviando : texto}
-    </button>
+    </Button>
   );
 }
 

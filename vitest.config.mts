@@ -1,9 +1,12 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   // Next.js deja el JSX sin transformar (tsconfig "jsx": "preserve"); para
   // las pruebas de pantallas, Vite lo transforma con el runtime de React.
   oxc: { jsx: { runtime: "automatic" } },
+  // El alias "@/" de tsconfig (componentes de shadcn/ui).
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   test: {
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     environment: "node",

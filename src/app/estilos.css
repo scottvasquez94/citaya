@@ -1,161 +1,187 @@
-/* T-037 · CSS propio (09): celular primero, desde 320 px; WCAG 2.1 AA. */
+/* Diseño con Tailwind CSS v4 + shadcn/ui (09). Celular primero, desde 320 px;
+   WCAG 2.1 AA. Contraste de cada color sobre blanco anotado al lado. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Solo hay tema claro: "dark:" de shadcn aplica únicamente dentro de .dark,
+   no por la preferencia del sistema. */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-exito: var(--exito);
+  --color-exito-fondo: var(--exito-fondo);
+  --color-alerta: var(--alerta);
+  --color-alerta-fondo: var(--alerta-fondo);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
 :root {
-  --texto: #1a1a1a;       /* sobre blanco: 17:1 */
-  --texto-suave: #4a4a4a; /* sobre blanco: 8.9:1 */
-  --fondo: #ffffff;
-  --primario: #0b5394;    /* sobre blanco: 7.8:1 */
-  --borde: #6b6b6b;       /* sobre blanco: 5.3:1 (mínimo 3:1) */
-  --error: #b3261e;       /* sobre blanco: 6.5:1 */
-  --foco: #b35900;        /* sobre blanco: 4.8:1 */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-  color: var(--texto);
-  background: var(--fondo);
+  --background: #f6f8fa; /* fondo de la página */
+  --foreground: #0f172a; /* 17.9:1 */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f766e; /* verde azulado: 5.5:1; texto blanco encima: 5.5:1 */
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569; /* 7.6:1 */
+  --accent: #ccfbf1;
+  --accent-foreground: #134e4a; /* sobre --accent: 8.6:1 */
+  --destructive: #b91c1c; /* 6.5:1 */
+  --exito: #166534; /* 7.1:1 */
+  --exito-fondo: #f0fdf4;
+  --alerta: #92400e; /* 7.1:1 */
+  --alerta-fondo: #fffbeb;
+  --border: #e2e8f0; /* solo decoración */
+  --input: #64748b; /* borde de campos: 4.8:1 (mínimo 3:1) */
+  --ring: #0f766e;
+  --foco: #b45309; /* 5.0:1 */
+  --radius: 0.625rem;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; }
+@layer base {
+  * { @apply border-border; }
+  html { @apply font-sans antialiased; }
+  body { @apply min-h-dvh bg-background text-foreground leading-relaxed; }
 
-/* El foco siempre se ve. */
-:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 2px;
+  /* El foco siempre se ve. */
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  main:focus { outline: none; }
+
+  h1 { @apply mb-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl; }
+  h2 { @apply mt-8 mb-3 text-lg font-semibold tracking-tight sm:text-xl; }
+  h3 { @apply mt-6 mb-2 text-base font-semibold; }
+  p { @apply my-3; }
+  a { @apply font-medium text-primary underline-offset-4 hover:underline; }
+  ul { @apply my-3 list-disc pl-5; }
+  label { @apply mt-5 mb-1.5 block text-sm font-semibold; }
+  legend { @apply px-1 text-sm font-semibold; }
+  fieldset { @apply mt-5 rounded-xl border border-border p-3 pt-1; }
+
+  /* Campos: al menos 44 px de alto. */
+  input:where([type="text"], [type="tel"], [type="email"], [type="password"], [type="date"]), select {
+    @apply h-11 w-full rounded-lg border border-input bg-card px-3 text-base text-foreground shadow-xs transition-[box-shadow,border-color];
+  }
+  input:where([type="date"]) { @apply w-auto min-w-48; }
+  input:focus-visible, select:focus-visible { @apply border-primary ring-3 ring-primary/25; outline: 3px solid var(--foco); outline-offset: 1px; }
+  [aria-invalid="true"] { @apply border-2 border-destructive; }
+  input[type="radio"] { @apply size-5 shrink-0 accent-primary; }
 }
 
-/* "Saltar al contenido": oculto hasta que recibe el foco. */
-.saltar {
-  position: absolute;
-  left: 0.5rem;
-  top: -10rem;
-  padding: 0.75rem 1rem;
-  background: var(--fondo);
-  color: var(--primario);
-  z-index: 10;
+@layer components {
+  /* "Saltar al contenido": oculto hasta que recibe el foco. */
+  .saltar { @apply absolute -top-40 left-2 z-50 rounded-lg bg-card px-4 py-3 font-semibold shadow-lg focus:top-2; }
+  .solo-lector { @apply sr-only; }
+
+  .error { @apply font-medium text-destructive; }
+  .ayuda { @apply text-sm text-muted-foreground; }
+
+  /* Encabezados (público y recepción). */
+  .encabezado { @apply sticky top-0 z-40 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75; }
+  .encabezado-interior { @apply mx-auto flex min-h-16 max-w-5xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2; }
+  .marca { @apply inline-flex min-h-11 items-center gap-2 text-xl font-bold tracking-tight text-foreground no-underline hover:no-underline; }
+  .marca-icono { @apply grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground; }
+  .navegacion { @apply flex flex-wrap gap-1; }
+  .navegacion a { @apply inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-muted hover:text-foreground; }
+
+  /* Contenido. */
+  .contenido-publico { @apply mx-auto w-full max-w-2xl px-4 py-8 sm:py-12; }
+  .tarjeta { @apply rounded-2xl bg-card p-5 shadow-sm ring-1 ring-foreground/10 sm:p-8; }
+  .tarjeta > h2:first-child { @apply mt-0; }
+  .contenido-recepcion { @apply mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8; }
+
+  /* Radios como opciones grandes (médico, tipo de documento). */
+  .opcion { @apply relative mt-2 flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-3 transition-colors hover:bg-muted has-checked:border-primary has-checked:bg-accent/60; }
+  .opcion label { @apply m-0 flex-1 cursor-pointer py-3 font-medium; }
+  .opcion .ayuda { @apply font-normal; }
+
+  .acciones { @apply mt-6 flex flex-wrap items-center gap-3; }
+
+  /* P-02: horas libres. */
+  .espacios { @apply my-4 grid list-none grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-2 p-0; }
+  .espacios a { @apply flex h-12 items-center justify-center rounded-lg border border-primary/40 bg-card text-base font-semibold text-primary no-underline shadow-xs transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground; }
+  .navegacion-dias { @apply mt-6 flex flex-wrap items-center gap-x-4 gap-y-2; }
+  .navegacion-dias > a { @apply inline-flex min-h-11 items-center; }
+
+  /* P-03: resumen de errores y de la cita. */
+  .resumen-errores { @apply my-4 rounded-xl border-2 border-destructive bg-destructive/5 px-4 py-2; }
+  .resumen-errores h2 { @apply mt-2 mb-1 text-base text-destructive; }
+  .resumen-errores a { @apply text-destructive underline; }
+  .resumen-cita { @apply flex items-center gap-2 rounded-lg bg-accent px-3 py-2 font-semibold text-accent-foreground; }
+
+  /* P-04, P-06: datos de la cita. */
+  .datos-cita { @apply my-4 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-xl bg-muted p-4; }
+  .datos-cita dt { @apply text-sm text-muted-foreground; }
+  .datos-cita dd { @apply m-0 font-semibold; }
+  .codigo { @apply font-mono text-2xl font-bold tracking-[0.15em] text-primary sm:text-3xl; }
+
+  /* Avisos. */
+  .aviso { @apply my-4 flex items-start gap-2 rounded-lg border px-4 py-3 font-medium; }
+  .aviso.exito { @apply border-exito/30 bg-exito-fondo text-exito; }
+  .aviso.error { @apply border-destructive/30 bg-destructive/5 text-destructive; }
+
+  /* P-09: agenda. Con más médicos se desplaza en horizontal y la hora queda fija. */
+  .tabla-desplazable { @apply overflow-x-auto rounded-2xl bg-card shadow-sm ring-1 ring-foreground/10; }
+  table.agenda { @apply min-w-full border-separate border-spacing-0 text-sm; }
+  table.agenda caption { @apply px-4 pt-4 pb-2 text-left text-base font-semibold; }
+  table.agenda th, table.agenda td { @apply min-w-60 border-b border-border p-2 text-left align-top; }
+  table.agenda thead th { @apply bg-muted px-3 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase; }
+  table.agenda th[scope="row"], table.agenda thead th:first-child { @apply sticky left-0 z-10 w-20 min-w-20 border-r bg-card px-3 font-mono text-sm font-semibold text-foreground normal-case; }
+  table.agenda thead th:first-child { @apply bg-muted; }
+  table.agenda tbody tr:last-child > * { @apply border-b-0; }
+  table.agenda p { @apply my-0.5; }
+  .cita { @apply rounded-lg border p-3; }
+  .cita.reservada { @apply border-l-4 border-primary/25 border-l-primary bg-accent/40; }
+  .cita .nombre { @apply font-semibold text-foreground; }
+  .cita .detalle { @apply text-muted-foreground; }
+  .cita.cancelada { @apply mt-2 border-dashed bg-muted text-muted-foreground; }
+  .cita.cancelada .nombre { @apply text-muted-foreground line-through; }
+  div.libre { @apply flex min-h-14 items-center justify-between gap-2 rounded-lg border border-dashed border-exito/40 bg-exito-fondo px-3 py-2 text-exito; }
+  div.libre p { @apply font-medium; }
+  .sin-horario { @apply px-3 py-2 text-muted-foreground; }
+  .marca-correo { @apply mt-2 inline-flex rounded-md bg-alerta-fondo px-2 py-1 text-xs font-semibold text-alerta ring-1 ring-alerta/30; }
+  .resumen-dia { @apply my-1; }
+  .ir-a-fecha { @apply flex flex-wrap items-center gap-2; }
+  .ir-a-fecha label { @apply m-0; }
+
+  /* P-12 y P-13: listas en tabla. */
+  .tarjeta-tabla { @apply overflow-x-auto rounded-2xl bg-card shadow-sm ring-1 ring-foreground/10; }
+  table.lista { @apply w-full border-collapse text-sm; }
+  table.lista caption { @apply px-4 pt-4 pb-2 text-left text-base font-semibold; }
+  table.lista th, table.lista td { @apply border-b border-border px-4 py-3 text-left align-top; }
+  table.lista thead th { @apply bg-muted text-xs font-semibold tracking-wide text-muted-foreground uppercase; }
+  table.lista tbody tr:last-child > * { @apply border-b-0; }
+  .contenido-recepcion form:not(.ir-a-fecha) { @apply max-w-lg; }
 }
-.saltar:focus { top: 0.5rem; }
-
-.encabezado {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--borde);
-}
-.encabezado nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.encabezado a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--primario);
-}
-.marca { font-weight: 700; font-size: 1.25rem; text-decoration: none; }
-
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-main:focus { outline: none; }
-
-a { color: var(--primario); }
-
-/* Botones y campos: al menos 44 × 44 px en celular. */
-button, .boton {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  border: 2px solid var(--primario);
-  border-radius: 4px;
-  background: var(--primario);
-  color: #ffffff;
-  cursor: pointer;
-}
-button:disabled { opacity: 0.7; cursor: default; }
-.boton-secundario { background: var(--fondo); color: var(--primario); }
-
-input, select {
-  min-height: 44px;
-  padding: 0.5rem;
-  font: inherit;
-  border: 1px solid var(--borde);
-  border-radius: 4px;
-  max-width: 100%;
-}
-label { display: block; font-weight: 600; margin-top: 1rem; }
-
-.error, [aria-invalid="true"] + .mensaje-error { color: var(--error); }
-[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
-.ayuda { color: var(--texto-suave); }
-
-/* P-02: cuadrícula de horas. */
-.espacios {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-  gap: 0.5rem;
-}
-.espacios a { display: flex; justify-content: center; align-items: center; text-decoration: none; }
-.navegacion-dias { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
-.navegacion-dias a { display: inline-flex; align-items: center; min-height: 44px; }
-
-/* P-03: resumen de errores y de la cita. */
-.resumen-errores {
-  border: 2px solid var(--error);
-  border-radius: 4px;
-  padding: 0.5rem 1rem;
-  margin: 1rem 0;
-}
-.resumen-errores h2 { font-size: 1rem; margin: 0.5rem 0; }
-.resumen-errores a { color: var(--error); }
-.resumen-cita { font-weight: 600; }
-fieldset { border: 1px solid var(--borde); border-radius: 4px; margin-top: 1rem; }
-.opcion { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-.opcion label { margin: 0; font-weight: 400; }
-.opcion input { min-height: auto; width: 1.25rem; height: 1.25rem; }
-input[type="text"], input[type="tel"], input[type="email"] { width: 100%; }
-
-/* Texto solo para lectores de pantalla. */
-.solo-lector {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* P-04 y P-06: datos de la cita. */
-.datos-cita { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
-.datos-cita dt { font-weight: 600; }
-.datos-cita dd { margin: 0; }
-.codigo { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.1em; font-family: ui-monospace, monospace; }
-
-/* Pantallas de la recepcionista: para computadora (09). */
-main.recepcion { max-width: none; padding: 1rem 1.5rem; }
-.encabezado-recepcion .usuario { margin-left: auto; color: var(--texto-suave); }
-
-/* P-09: agenda. Con más médicos se desplaza en horizontal y la hora queda fija. */
-.tabla-desplazable { overflow-x: auto; }
-table.agenda { border-collapse: collapse; min-width: 100%; }
-table.agenda caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
-table.agenda th, table.agenda td { border: 1px solid var(--borde); padding: 0.5rem; vertical-align: top; text-align: left; min-width: 14rem; }
-table.agenda th[scope="row"], table.agenda thead th:first-child { position: sticky; left: 0; background: var(--fondo); min-width: 4.5rem; }
-table.agenda p { margin: 0.1rem 0; }
-.cita .nombre { font-weight: 600; }
-.cita.cancelada { color: var(--texto-suave); background: #f2f2f2; font-size: 0.9em; padding: 0.25rem; margin-top: 0.25rem; }
-.sin-horario { color: var(--texto-suave); }
-.marca-correo { color: var(--error); font-weight: 600; }
-.aviso { padding: 0.5rem 1rem; border-radius: 4px; border: 2px solid; }
-.aviso.exito { border-color: var(--primario); }
-.aviso.error { border-color: var(--error); }
-.ir-a-fecha { display: flex; align-items: center; gap: 0.5rem; }
-.ir-a-fecha label { margin: 0; }
-
-/* P-12 y P-13: listas en tabla. */
-table.lista { border-collapse: collapse; width: 100%; }
-table.lista caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
-table.lista th, table.lista td { border-bottom: 1px solid var(--borde); padding: 0.5rem; text-align: left; vertical-align: top; }
-main.recepcion form { max-width: 32rem; }

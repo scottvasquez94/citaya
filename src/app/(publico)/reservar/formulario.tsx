@@ -4,15 +4,16 @@
 // el botón mientras se envía. Sin JavaScript, el formulario funciona igual.
 import { useActionState, useEffect, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { Button } from "@/components/ui/button";
 import { ESTADO_INICIAL, type EstadoReserva } from "./estado";
 import { VistaReserva } from "./vista";
 
 function BotonReservar() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending}>
+    <Button type="submit" size="lg" disabled={pending}>
       {pending ? "Reservando…" : "Reservar cita"}
-    </button>
+    </Button>
   );
 }
 
@@ -38,7 +39,10 @@ export function FormularioReserva({
   return (
     <VistaReserva
       {...props}
-      estado={{ ...estado, valores: { ...estado.valores, tipo_documento: tipo } }}
+      estado={{
+        ...estado,
+        valores: { ...estado.valores, tipo_documento: tipo },
+      }}
       accion={accion}
       alCambiarTipo={setTipo}
       boton={<BotonReservar />}

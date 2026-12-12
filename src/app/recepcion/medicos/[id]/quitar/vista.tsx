@@ -1,6 +1,7 @@
 // T-051 · P-14 · Confirmar: quitar el horario de una fecha (09, US-011, RN-006).
 import type { ReactNode } from "react";
 import { formatearFecha, formatearHora, medicoConArticulo } from "../../../../../correos/formato";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { PreviaQuitarFecha } from "../../../../../medicos/servicios";
 
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
@@ -28,7 +29,7 @@ export function VistaQuitar({
   const textoBoton = n > 0 ? `Quitar horario y cancelar ${plural(n, "cita", "citas")}` : "Sí, quitar horario";
 
   return (
-    <>
+    <div className="tarjeta max-w-2xl">
       <h1>Quitar horario</h1>
       {n === 0 ? (
         <p>{pregunta} No hay citas reservadas.</p>
@@ -60,13 +61,19 @@ export function VistaQuitar({
       <form action={accion} method="post">
         <input type="hidden" name="medico" value={medicoId} />
         <input type="hidden" name="fecha" value={fecha} />
-        <p>{boton ? boton(textoBoton) : <button type="submit">{textoBoton}</button>}</p>
+        <div className="acciones">
+          {boton ? (
+            boton(textoBoton)
+          ) : (
+            <Button type="submit" variant="destructive">
+              {textoBoton}
+            </Button>
+          )}
+          <a href={`/recepcion/medicos/${medicoId}`} className={buttonVariants({ variant: "outline" })}>
+            No, volver
+          </a>
+        </div>
       </form>
-      <p>
-        <a href={`/recepcion/medicos/${medicoId}`} className="boton boton-secundario">
-          No, volver
-        </a>
-      </p>
-    </>
+    </div>
   );
 }

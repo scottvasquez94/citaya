@@ -14,7 +14,7 @@ Revisión hecha por el agente contra el checklist final. Las reglas, las histori
 | 06-user-stories | APROBADO | Usuario | 2026-12-11 | US-001 a US-012, todas con DADO/CUANDO/ENTONCES, reglas y contraejemplo. Las 22 reglas aparecen en al menos una historia. Abierta: Q-002 (alta). |
 | 07-architecture | APROBADO | Usuario | 2026-12-11 | Next.js + Supabase + Vercel (solo datos ficticios) + Mailtrap; D-001 a D-013. Sin restos del stack anterior fuera de la nota de cambio. Abierta: Q-002 (alta). |
 | 09-ui-spec | APROBADO | Usuario | 2026-12-11 | P-01 a P-14; cubre US-001 a US-012. Abierta: Q-002 (alta). 2026-12-11: se agregaron `MEDICO_NOMBRE_LONGITUD` y `MEDICO_ESPECIALIDAD_LARGA` al catálogo (Q-030), y `MEDICO_NO_ATIENDE` (Q-031), con confirmación del usuario. |
-| 08-backlog | APROBADO | Usuario | 2026-12-11 | 55 tareas: T-001 a T-054 con estimado (62,5 h; la mayor, 1,5 h) y prueba; T-055 bloqueada por Q-002, sin prueba ni estimado. Cubre RN-001 a RN-022 y US-001 a US-012. Abierta: Q-004. 2026-12-11: se agregaron T-056 y T-057 (restricciones de 07 sin tarea), con confirmación del usuario. |
+| 08-backlog | APROBADO | Usuario | 2026-12-11 | 55 tareas: T-001 a T-054 con estimado (62,5 h; la mayor, 1,5 h) y prueba; T-055 bloqueada por Q-002, sin prueba ni estimado. Cubre RN-001 a RN-022 y US-001 a US-012. Abierta: Q-004. 2026-12-11: se agregaron T-056 y T-057 (restricciones de 07 sin tarea), con confirmación del usuario. 2026-12-11: T-054 hecha (publicada en Vercel) y T-058 (diseño Tailwind + shadcn/ui) agregada y hecha, a pedido del usuario. |
 | 10-validation-log | APROBADO | Usuario | 2026-12-11 | H-01 abierto (Q-002). H-02 a H-06 corregidos el 2026-12-11 con confirmación del usuario. |
 
 ## Checklist final

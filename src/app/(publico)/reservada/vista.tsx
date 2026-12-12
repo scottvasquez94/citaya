@@ -1,12 +1,15 @@
 // T-042 · P-04 · Cita reservada (09, US-002, US-012).
 import { formatearFecha, formatearHora } from "../../../correos/formato";
 import { formatearCodigo } from "../../../citas/codigo-formato";
+import { CircleCheck } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import type { CitaDeLaSesion } from "./sesion";
 
 export function VistaReservada({ cita }: { cita: CitaDeLaSesion }) {
   const visible = formatearCodigo(cita.codigo);
   return (
     <>
+      <CircleCheck className="mb-3 size-12 text-exito" aria-hidden="true" />
       <div role="status">
         <h1>Su cita está reservada</h1>
       </div>
@@ -29,9 +32,11 @@ export function VistaReservada({ cita }: { cita: CitaDeLaSesion }) {
           ? "No pudimos enviarle el correo de confirmación. Anote su código; el consultorio se comunicará con usted."
           : `También se lo enviamos a ${cita.correo}.`}
       </p>
-      <p>
-        <a href="/">Reservar otra cita</a>
-      </p>
+      <div className="acciones">
+        <a href="/" className={buttonVariants({ variant: "outline" })}>
+          Reservar otra cita
+        </a>
+      </div>
     </>
   );
 }

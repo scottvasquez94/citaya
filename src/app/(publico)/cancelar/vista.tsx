@@ -2,6 +2,8 @@
 import type { ReactNode } from "react";
 import { formatearFecha, formatearHora, medicoConArticulo } from "../../../correos/formato";
 import { LlameAlConsultorio } from "../../telefono";
+import { CircleCheck } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { EstadoCancelar } from "./estado";
 
 export function VistaCancelar({
@@ -39,9 +41,15 @@ export function VistaCancelar({
             aria-invalid={estado.error ? true : undefined}
             aria-describedby={estado.error ? "error-codigo" : undefined}
           />
-          <p>{botonBuscar ?? <button type="submit">Buscar mi cita</button>}</p>
+          <div className="acciones">
+            {botonBuscar ?? (
+              <Button type="submit" size="lg">
+                Buscar mi cita
+              </Button>
+            )}
+          </div>
         </form>
-        <p>
+        <p className="ayuda mt-6">
           ¿Perdió su código? <LlameAlConsultorio mayuscula />.
         </p>
       </>
@@ -55,6 +63,7 @@ export function VistaCancelar({
   if (estado.paso === "cancelada") {
     return (
       <>
+        <CircleCheck className="mb-3 size-12 text-exito" aria-hidden="true" />
         <div role="status">
           <h1>Su cita fue cancelada</h1>
           <p>
@@ -62,9 +71,11 @@ export function VistaCancelar({
             {estado.correoEnviado && " Le enviamos un correo de confirmación."}
           </p>
         </div>
-        <p>
-          <a href="/">Reservar otra cita</a>
-        </p>
+        <div className="acciones">
+          <a href="/" className={buttonVariants({ variant: "outline" })}>
+            Reservar otra cita
+          </a>
+        </div>
       </>
     );
   }
@@ -83,21 +94,32 @@ export function VistaCancelar({
         <dd>{cita.nombre}</dd>
       </dl>
       {estado.plazoVencido ? (
-        <p role="alert" className="error">
+        <p role="alert" className="aviso error">
           Faltan menos de 2 horas para su cita. Para cancelarla, <LlameAlConsultorio />.
         </p>
       ) : (
         <form action={accion} method="post">
           <input type="hidden" name="paso" value="confirmar" />
           <input type="hidden" name="codigo" value={estado.codigo} />
-          <p>{botonCancelar ?? <button type="submit">Sí, cancelar mi cita</button>}</p>
+          <div className="acciones">
+            {botonCancelar ?? (
+              <Button type="submit" size="lg" variant="destructive">
+                Sí, cancelar mi cita
+              </Button>
+            )}
+            <a href="/cancelar" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              No, volver
+            </a>
+          </div>
         </form>
       )}
-      <p>
-        <a href="/cancelar" className="boton boton-secundario">
-          No, volver
-        </a>
-      </p>
+      {estado.plazoVencido && (
+        <div className="acciones">
+          <a href="/cancelar" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            No, volver
+          </a>
+        </div>
+      )}
     </>
   );
 }

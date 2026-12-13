@@ -23,7 +23,7 @@ Roles: **paciente** (sin cuenta), **recepcionista** (con sesión) y **sistema** 
 - **DADO** que el espacio del Dr. A del lunes 14/12 a las 9:00 está libre y el DNI 00000001 no tiene citas ese día
 - **CUANDO** el paciente elige ese espacio y envía nombre, tipo y número de documento (DNI 00000001), teléfono y correo de quien recibe la atención
 - **ENTONCES** la cita queda reservada, el paciente ve en pantalla su código de cancelación y recibe el correo de confirmación con la cita y el código
-- **Reglas que aplica:** RN-007, RN-008, RN-009, RN-010, RN-011, RN-012 (BORRADOR), RN-013, RN-019 (BORRADOR)
+- **Reglas que aplica:** RN-007, RN-008, RN-009, RN-010, RN-011, RN-012, RN-013, RN-019
 - **Contraejemplos:**
   - DADO el mismo espacio CUANDO el paciente envía el formulario sin correo o sin documento ENTONCES la reserva se rechaza e indica el dato que falta.
   - DADO que el DNI 00000001 ya tiene 2 citas activas el lunes 14/12 CUANDO intenta una tercera ese día ENTONCES se rechaza con un mensaje de límite diario.
@@ -74,7 +74,7 @@ Roles: **paciente** (sin cuenta), **recepcionista** (con sesión) y **sistema** 
 - **DADO** que la recepcionista inició sesión y un paciente llama para pedir cita con la Dra. B el martes 15/12 a las 11:00, que está libre
 - **CUANDO** la recepcionista elige ese espacio e ingresa nombre, tipo y número de documento (DNI o CE), teléfono y correo del paciente
 - **ENTONCES** la cita queda reservada, la recepcionista ve el código de cancelación para dictarlo y el paciente recibe el correo de confirmación
-- **Reglas que aplica:** RN-007, RN-008, RN-009, RN-011, RN-012 (BORRADOR), RN-013, RN-019 (BORRADOR), RN-021
+- **Reglas que aplica:** RN-007, RN-008, RN-009, RN-011, RN-012, RN-013, RN-019, RN-021
 - **Caso de recepción:** DADO que son las 10:40 y un paciente está en la sala CUANDO la recepcionista reserva el espacio libre de las 11:00 ENTONCES la reserva se acepta: la anticipación de 1 hora (RN-010) es solo para la web (RN-021).
 - **Contraejemplos:**
   - DADO que el DNI ya tiene 2 citas activas ese día CUANDO la recepcionista intenta una tercera ENTONCES se rechaza igual que en la web (RN-011).

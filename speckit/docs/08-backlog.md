@@ -41,7 +41,7 @@ Estimado: horas de trabajo de una persona, incluida la prueba.
 | T-018 | Agregar a T-017 la anticipación de 1 hora en la web. | RN-010 | A las 9:50 del lunes 14/12, el espacio de las 10:00 no aparece; a las 8:50 sí aparece. | 0,5 h | hecha (2026-12-11) |
 | T-019 | Agregar a T-017 el canal `recepcion`: muestra los espacios libres que todavía no empezaron. | RN-021 | A las 10:40, con canal `recepcion`, aparece el espacio de las 11:00; a las 11:10, no. | 0,5 h | hecha (2026-12-11) |
 | T-020 | Agregar a T-017 que no aparezcan los espacios reservados ni los de fechas quitadas. | RN-007 | Con la cita de las 9:00 reservada, el lunes 14/12 da 8:00, 8:30, 9:30… sin 9:00 (US-001). Con el 21/12 quitado, da una lista vacía. | 0,5 h | hecha (2026-12-11) |
-| T-021 | Regla `validarDatosPaciente`: nombre (2 a 100), tipo DNI o CE, DNI de 8 números, CE de 9 a 12 letras o números (sin espacios, en mayúsculas), teléfono de 7 a 15 números con espacios y "+" al inicio (D-013), correo válido. | RN-012 (BORRADOR) | Sin correo devuelve `DATO_OBLIGATORIO`; DNI "0000001" o "0000000A" devuelve `DNI_INVALIDO`; CE "00000001" devuelve `CE_INVALIDO`; teléfono "12345" devuelve `TELEFONO_INVALIDO`. | 1,5 h | hecha (2026-12-11); NOMBRE_LONGITUD provisional (Q-033) |
+| T-021 | Regla `validarDatosPaciente`: nombre (2 a 100), tipo DNI o CE, DNI de 8 números, CE de 9 a 12 letras o números (sin espacios, en mayúsculas), teléfono de 7 a 15 números con espacios y "+" al inicio (D-013), correo válido. | RN-012 | Sin correo devuelve `DATO_OBLIGATORIO`; DNI "0000001" o "0000000A" devuelve `DNI_INVALIDO`; CE "00000001" devuelve `CE_INVALIDO`; teléfono "12345" devuelve `TELEFONO_INVALIDO`. | 1,5 h | hecha (2026-12-11); NOMBRE_LONGITUD provisional (Q-033) |
 | T-022 | Función `generarCodigo()` con `crypto.randomInt` (D-009). | RN-013 | 1000 códigos cumplen `^[A-HJKMNP-Z2-9]{8}$` (sin 0, O, 1, I, L). | 0,5 h | hecha (2026-12-11) |
 | T-023 | Función SQL `reservar_cita(...)`: comprueba que el espacio pertenece a un horario vigente del médico y lo guarda. Si el índice de T-003 falla, devuelve `ESPACIO_TOMADO`. | RN-007 | Reservar al Dr. A a las 13:00 si su horario termina a las 12:00 devuelve `ESPACIO_NO_DISPONIBLE`; reservar el espacio ya reservado devuelve `ESPACIO_TOMADO`. | 1,5 h | hecha (2026-12-11) |
 | T-024 | Agregar a `reservar_cita` el bloqueo por documento y fecha (`pg_advisory_xact_lock`) y el límite de 2 citas activas por día. | RN-011 | El DNI 00000001 con 2 citas activas el lunes 14/12: la tercera devuelve `LIMITE_DIARIO`. Con una de ellas cancelada, sí se acepta. El CE 000000001 no suma con el DNI 00000001. | 1,5 h | hecha (2026-12-11) |
@@ -112,14 +112,14 @@ Estimado: horas de trabajo de una persona, incluida la prueba.
 | RN-009 | T-017 |
 | RN-010 | T-001, T-018 |
 | RN-011 | T-024, T-025 |
-| RN-012 (BORRADOR) | T-021, T-055 |
+| RN-012 | T-021, T-055 |
 | RN-013 | T-004, T-022, T-027 |
 | RN-014 | T-031 |
 | RN-015 | T-029 |
 | RN-016 | T-032 |
 | RN-017 | T-002, T-033 |
 | RN-018 | T-030, T-033 |
-| RN-019 (BORRADOR) | T-006, T-040 |
+| RN-019 | T-006, T-040 |
 | RN-020 | T-005, T-035, T-053, T-054 |
 | RN-021 | T-019, T-026 |
 | RN-022 | T-016, T-028, T-033, T-046 |

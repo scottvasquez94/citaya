@@ -26,8 +26,10 @@ Estado: APROBADO (v1). Versión 2 APROBADO (2026-12-12, por el usuario).
 | Cuenta de paciente con contraseña | Se eligió reservar sin cuenta (F-02, F-03). | No definido. |
 | Reprogramar una cita | Se posterga para mantener un tamaño moderado (principio 3). Mientras tanto, se cancela y se reserva de nuevo. | Después de la v1. |
 | Reportes y estadísticas | Se posterga para mantener un tamaño moderado (principio 3). | Después de la v1. |
-| Módulo de feriados y vacaciones (calendario de feriados, rangos de varios días, bloqueos de algunas horas) | Decisión del usuario (Q-007). En la v1 solo se quita el horario de una fecha concreta (F-11, Q-017). | Después de la v1. |
+| Módulo de feriados y vacaciones (calendario de feriados, rangos de varios días, bloqueos de algunas horas) | Decisión del usuario (Q-007). En la v1 solo se quita el horario de una fecha concreta (F-11, Q-017). Para unas horas, se cancela cita por cita (Q-042). | Después de la v1. |
 | El médico ve su propia agenda | Se posterga para mantener un tamaño moderado (principio 3). La recepcionista ve la agenda (F-07). | Después de la v1. |
+| Registrar la asistencia (estado "no asistió" o "atendida") | Se posterga para mantener un tamaño moderado (principio 3). En la v1 la cita solo está reservada o cancelada (04-glosario); si el paciente no llega, la cita queda reservada y no hay penalidad. Qué hacer con quien falta seguido sería una regla nueva. | Después de la v1 (idea agregada a pedido del usuario, 2026-12-13). |
+| Correo de recordatorio el día anterior a la cita | Se posterga para mantener un tamaño moderado (principio 3). Es la mejora que más ayudaría a reducir las faltas; usaría el envío de correos que ya existe (F-05). | Después de la v1 (idea agregada a pedido del usuario, 2026-12-13). |
 
 ## Supuestos
 - La recepcionista es el único rol del personal en la v1 y entra con usuario y contraseña. El paciente no tiene cuenta.
